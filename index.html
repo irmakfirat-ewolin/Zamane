@@ -69,7 +69,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.0";
+const VERSION="1.1";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -114,21 +114,26 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1986|Sezen Aksu|Değer mi
 1986|Klips ve Onlar|Halley
 1986|Nilüfer|Geceler
+1986|Bergen|Acıların Kadını
+1986|MFÖ|Vak The Rock
+1986|Sezen Aksu|Beni Unutma
 1987|İbrahim Tatlıses|Allah Allah
 1988|Barış Manço|Domates Biber Patlıcan
 1988|Barış Manço|Kara Sevda
 1988|Nilüfer|Esmer Günler
+1988|MFÖ|Sufi
+1988|Nilüfer|Mor Menekşe
 1989|Sezen Aksu|Gidiyorum
 1989|Sezen Aksu|Şinanay
 1989|Sezen Aksu|Belalım
 1990|Kayahan|Gözlerinin Hapsindeyim
 1990|Ajda Pekkan|Yaz Yaz Yaz
 1990|MFÖ|Ali Desidero
+1990|Aşkın Nur Yengi|Ayrılmam
 1991|Sezen Aksu|Hadi Bakalım
 1991|Sezen Aksu|Gülümse
 1991|Yonca Evcimik|Abone
 1991|Kayahan|Yemin Ettim
-1991|İzel Çelik Ercan|İki Dakika
 1991|Harun Kolçak|Gir Kanıma
 1992|Sertab Erener|Sakin Ol
 1992|Tarkan|Kıl Oldum
@@ -138,11 +143,14 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1992|MFÖ|Mazeretim Var Asabiyim Ben
 1992|Barış Manço|Ayı
 1992|Aşkın Nur Yengi|Serserim Benim
+1992|Leman Sam|Anladım ki
+1992|Oya Bora|Sevmek Zamanı
 1993|Levent Yüksel|Med Cezir
 1993|Levent Yüksel|Tuana
 1993|Kenan Doğulu|Yaparım Bilirsin
 1993|Haluk Levent|Yollarda
 1993|Sezen Aksu|Masum Değiliz
+1993|Deniz Arcak|Vurur
 1994|Tarkan|Hepsi Senin mi
 1994|Tarkan|Kış Güneşi
 1994|Tarkan|Unutmamalı
@@ -158,45 +166,61 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1994|Mustafa Sandal|Suç Bende
 1994|Ahmet Kaya|Kum Gibi
 1994|Sertab Erener|Lal
+1994|Nilüfer|Eğrisi Doğrusu
+1994|Mustafa Sandal|Beni Ağlatma
 1995|Mirkelam|Her Gece
-1995|Candan Erçetin|Umurumda Değil
 1995|Cartel|Cartel
 1995|Sibel Alaş|Adam
 1995|Ege|Yaz Aşkım
+1995|Candan Erçetin|Umrumda Değil
+1995|Burak Kut|Yaşandı Bitti
+1995|Sezen Aksu|Rakkas
 1996|Mustafa Sandal|Araba
 1996|Mustafa Sandal|Jest Oldu
 1996|Şebnem Ferah|Vazgeçtim Dünyadan
 1996|Şebnem Ferah|Bu Aşk Fazla Sana
 1996|Özlem Tekin|Aşk Her Şeyi Affeder mi
 1996|Gülşen|Be Adam
+1996|Mustafa Sandal|Bir Anda
 1997|Tarkan|Şımarık
 1997|Tarkan|Ölürüm Sana
 1997|Tarkan|İkimizin Yerine
 1997|Tarkan|Salına Salına Sinsice
 1997|Candan Erçetin|Yalan
 1997|Şebnem Paker|Dinle
+1997|Nilüfer|Mavilim
 1998|Mustafa Sandal|Aya Benzer
 1998|Teoman|Papatya
 1998|Athena|Holigan
+1998|Mustafa Sandal|Detay
 1999|Duman|Köprüaltı
+1999|Sertab Erener|Zor Kadın
+1999|Sertab Erener|Vur Yüreğim
 2000|Teoman|Paramparça
-2000|Teoman|Onyedi
 2000|Candan Erçetin|Elbette
 2000|Hande Yener|Yalanın Batsın
 2000|Sezen Aksu|Keskin Bıçak
+2000|Sezen Aksu|Oh Oh
+2000|Sezen Aksu|Sarı Odalar
 2001|Tarkan|Kuzu Kuzu
 2001|Tarkan|Hüp
 2001|Teoman|Gönülçelen
 2001|Teoman|İstanbul'da Sonbahar
 2001|Athena|12 Dev Adam
 2001|Şebnem Ferah|Sigara
+2001|Tarkan|Verme
+2001|Tarkan|Gitme
 2002|Hande Yener|Sen Yoluna Ben Yoluma
 2002|Duman|Her Şeyi Yak
 2002|Candan Erçetin|Neden
+2002|Duman|Belki Alışman Lazım
 2003|Sertab Erener|Everyway That I Can
 2003|Tarkan|Dudu
 2003|Şebnem Ferah|Sil Baştan
 2003|Şebnem Ferah|Ben Şarkımı Söylerken
+2003|Tarkan|Gülümse Kaderine
+2003|Tarkan|Sorma Kalbim
+2003|Şebnem Ferah|Mayın Tarlası
 2004|Gülşen|Of Of
 2004|Mor ve Ötesi|Cambaz
 2004|Mor ve Ötesi|Bir Derdim Var
@@ -206,10 +230,14 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2004|Hande Yener|Kırmızı
 2004|Hande Yener|Acele Etme
 2004|İsmail YK|Şappur Şuppur
+2004|Candan Erçetin|Melek
+2004|maNga|Bitti Rüya
+2004|Mor ve Ötesi|Sevda Çiçeği
 2005|Şebnem Ferah|Can Kırıkları
 2005|Duman|Seni Kendime Sakladım
 2005|Duman|Aman Aman
 2005|Sezen Aksu|Perişanım Şimdi
+2005|Yalın|Küçüğüm
 2006|Demet Akalın|Afedersin
 2006|Emre Aydın|Afili Yalnızlık
 2006|Emre Aydın|Belki Bir Gün Özlersin
@@ -221,10 +249,15 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2006|Müslüm Gürses|Nilüfer
 2006|Pinhani|Hele Bi Gel
 2006|Ajda Pekkan|Vitrin
-2007|Kenan Doğulu|Shake It Up Şekerim
+2006|Mor ve Ötesi|Şirket
+2006|Emre Aydın|Kim Dokunduysa Sana
 2007|Hande Yener|Kibir
 2007|Murat Boz|Püf
 2007|Mustafa Sandal|İndir
+2007|Kenan Doğulu|Shake It Up
+2007|Tarkan|Vay Anam Vay
+2007|Tarkan|Pare Pare
+2007|Tarkan|Dilli Düdük
 2008|Mor ve Ötesi|Deli
 2008|Hande Yener|Romeo
 2008|Hadise|Deli Oğlan
@@ -237,6 +270,8 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2009|maNga|Cevapsız Sorular
 2009|Candan Erçetin|Kırık Kalpler Durağında
 2009|Atiye|Muamma
+2009|Duman|Dibine Kadar
+2009|Duman|Elleri Ellerime
 2010|maNga|We Could Be the Same
 2010|Serdar Ortaç|Poşet
 2010|Tarkan|Sevdanın Son Vuruşu
@@ -247,6 +282,8 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2010|Sıla|Acısa da Öldürmez
 2010|Hande Yener|Bodrum
 2010|Emre Aydın|Hoşça Kal
+2010|Tarkan|Adımı Kalbine Yaz
+2010|Tarkan|Acımayacak
 2011|Ajda Pekkan|Yakar Geçerim
 2011|Model|Değmesin Ellerimiz
 2011|Hadise|Superman
@@ -258,6 +295,9 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2011|Halil Sezai|İsyan
 2011|Hande Yener|Bana Anlat
 2011|Can Bonomo|Meczup
+2011|Hadise|Aşk Kaç Beden Giyer
+2011|Model|Pembe Mezarlık
+2011|Murat Boz|Geri Dönüş Olsa
 2012|Can Bonomo|Love Me Back
 2012|Murat Dalkılıç|Bir Güzellik Yap
 2012|Demet Akalın|Türkan
@@ -267,21 +307,30 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2013|Duman|Öyle Dertli
 2013|Sertab Erener|İyileşiyorum
 2013|Hande Yener|Ya Ya Ya Ya
+2013|Duman|Yürek
+2013|Sertab Erener|Olsun
+2013|Hadise|Visal
 2014|İrem Derici|Kalbimin Tek Sahibine
 2014|Hande Yener|Naber
 2014|Gülşen|İltimas
 2014|Hadise|Nerdesin Aşkım
 2014|Edis|Benim Ol
 2014|Sıla|Vaziyetler
+2014|Hadise|Prenses
+2014|Hande Yener|Alt Dudak
 2015|Gülşen|Bangır Bangır
 2015|Simge|Miş Miş
 2015|Mabel Matiz|Gel
 2015|Buray|İstersen
 2015|Ceza|Suspus
+2015|Edis|Olmamış mı
 2016|Emrah Karaduman|Cevapsız Çınlama
 2016|Simge|Yankı
 2016|Derya Uluğ|Okyanus
 2016|Kalben|Sadece
+2016|Edis|Dudak
+2016|Murat Boz|Janti
+2016|Hande Yener|Mor
 2017|Tarkan|Yolla
 2017|Tarkan|Beni Çok Sev
 2017|Tarkan|Cuppa
@@ -292,25 +341,51 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2017|Gülşen|Bir İhtimal Biliyorum
 2017|Hadise|Sıfır Tolerans
 2017|Ezhel|Geceler
+2017|Tarkan|Çay Simit
+2017|Tarkan|Kedi Gibi
+2017|Derya Uluğ|Nabız
 2018|Simge|Aşkın Olayım
 2018|Hadise|Farkımız Var
 2018|Mabel Matiz|Öyle Kolay
+2018|Aleyna Tilki|Dipsiz Kuyum
 2019|Reynmen|Derdim Olsun
 2019|Reynmen|Ela
 2019|Murda|Aya
+2019|Edis|Efsane Sensin
+2019|Hadise|Geliyorum Yanına
 2020|Zeynep Bastık|Uslanmıyor Bu
+2020|Hadise|Küçük Bir Yol
+2020|Edis|Perişanım
 2021|Edis|Martılar
+2021|Edis|Arıyorum
+2021|Hadise|Hay Hay
+2021|Hadise|Coş Dalgalan
+2021|Zeynep Bastık|Marlon Brando
 2022|Tarkan|Geççek
 2022|Mabel Matiz|Antidepresan
 2022|Mert Demir|Ateşe Düştüm
 2022|KÖFN|Bi' Tek Ben Anlarım
+2022|Edis|Yalancı
+2022|Hadise|İmdat
 2023|BLOK3|Affetmem
 2023|Semicenk|Yana Yana
+2023|Hadise|Feryat
+2023|Semicenk|Pişman Değilim
+2023|Zeynep Bastık|Bundan Böyle
 2024|BLOK3|Sevmeyi Denemedin
+2024|Edis|Azar Azar
+2024|Zeynep Bastık|Lan
+2024|Semicenk|Tek Başıma
 2025|manifest|Zamansızdık
+2025|manifest|Arıyo
+2025|manifest|KTS
+2025|manifest|Yaşanacaksa
+2025|manifest|Rüya
+2025|manifest|Amatör
+2025|Semicenk|Gözlerinden Gözlerine
 2026|manifest|Hileli`;
 const SONGS=RAW.split("\n").map(l=>{const[y,a,t]=l.split("|");return{y:+y,a,t,id:a+"|"+t}});
-const ALIAS={"MFÖ":["mfo","mazhar"],"İzel Çelik Ercan":["izel","celik","ercan"],"Modern Folk Üçlüsü":["modern folk","aldinc"],"Klips ve Onlar":["klips"],"Emrah Karaduman":["karaduman","aleyna"]};
+const ALIAS={"MFÖ":["mfo","mazhar"],"İzel Çelik Ercan":["izel","celik","ercan"],"Modern Folk Üçlüsü":["modern folk","aldinc"],"Klips ve Onlar":["klips"],"Oya Bora":["oya","bora"],"Emrah Karaduman":["karaduman","aleyna"]};
 const ERAS=[["70'ler ve öncesi",0,1979],["80'ler",1980,1989],["90'lar",1990,1999],["2000'ler",2000,2009],["2010'lar",2010,2019],["2020'ler",2020,2099]];
 const ECOL=["#f4a259","#ff8fa3","#ffd54f","#7ddcc0","#8ec9ff","#c9b1ff"];
 const TCOL=["#ffc93c","#ff8fa3","#7ddcc0","#8ec9ff","#c9b1ff","#ff9a62"];
