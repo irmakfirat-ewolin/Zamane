@@ -71,7 +71,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.2";
+const VERSION="1.3";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -835,9 +835,13 @@ const INTL=`#ypop
 2022|KAROL G|PROVENZA`;
 const CATS=[["tpop","Türkçe pop"],["trock","Türkçe rock"],["trap","Türkçe rap"],["arab","Arabesk"],["ypop","Yabancı pop"],["yrock","Yabancı rock"],["dans","Disko ve dans"],["yrap","Yabancı rap ve R&B"],["latin","Latin"]];
 const TR=["tpop","trock","trap","arab"],YB=["ypop","yrock","dans","yrap","latin"];
+const LEVELS=["Çok kolay","Kolay","Orta","Zor","Çok zor"];
+// zorluk: listede olmayan şarkılar "Orta" sayılır
+const LEV={1:`Dağlar Dağlar;Batsın Bu Dünya;Hatasız Kul Olmaz;Sarı Çizmeli Mehmet Ağa;Gülpembe;Dönence;Arkadaşım Eşek;Alla Beni Pulla Beni;Firuze;Halil İbrahim Sofrası;Sen Ağlama;Geri Dön;Ele Güne Karşı;Mavi Mavi;Allah Allah;Domates Biber Patlıcan;Kara Sevda;Gidiyorum;Şinanay;Belalım;Hadi Bakalım;Gülümse;Abone;Islak Islak;Med Cezir;Yaparım Bilirsin;Hepsi Senin mi;Kış Güneşi;Unutmamalı;Gül Döktüm Yollarına;Karabiberim;Benimle Oynama;Delikanlım;Haydi Söyle;Kum Gibi;Her Gece;Araba;Şımarık;Ölürüm Sana;İkimizin Yerine;Aya Benzer;Papatya;Paramparça;Elbette;Kuzu Kuzu;Hüp;12 Dev Adam;Everyway That I Can;Dudu;Of Of;Bir Derdim Var;Afili Yalnızlık;Aşkı Bulamam Ben;Çakkıdı;Shake It Up;Düm Tek Tek;Bi' An Gel;Yakar Geçerim;Sevdanın Son Vuruşu;Öp;Evli Mutlu Çocuklu;Yatcaz Kalkcaz Ordayım;Kalbimin Tek Sahibine;Nerdesin Aşkım;Bangır Bangır;Miş Miş;Yolla;Sen Olsan Bari;Cevapsız Çınlama;Aşkın Olayım;Martılar;Arıyorum;Geççek;Antidepresan;Hileli;Ayağında Kundura;Peki Peki Anladık;Tamirci Çırağı;İşte Öyle Bir Şey;Uykusuz Her Gece;Git;Resimdeki Gözyaşları;Dancing Queen;Billie Jean;Beat It;Thriller;Last Christmas;Cheri Cheri Lady;You're My Heart, You're My Soul;Brother Louie;I Will Always Love You;My Heart Will Go On;Barbie Girl;Wannabe;...Baby One More Time;Whenever, Wherever;Hips Don't Lie;Waka Waka;Dragostea Din Tei;Umbrella;Poker Face;Bad Romance;Rolling in the Deep;Someone Like You;Gangnam Style;Happy;Shape of You;Blinding Lights;Dance Monkey;Flowers;APT.;We Will Rock You;We Are the Champions;Bohemian Rhapsody;Hotel California;The Final Countdown;Wind of Change;Smells Like Teen Spirit;Zombie;Seven Nation Army;Numb;Rasputin;Daddy Cool;Stayin' Alive;I Will Survive;Y.M.C.A.;What Is Love;Rhythm Is a Dancer;Blue;Mambo No. 5;I Gotta Feeling;Titanium;Wake Me Up;Gangsta's Paradise;Lose Yourself;Yeah!;Lambada;Macarena;Bamboléo;Livin' la Vida Loca;The Ketchup Song;Gasolina;Danza Kuduro;Ai Se Eu Te Pego;Bailando;Despacito;Eye of the Tiger;Sweet Dreams;Take On Me;L'italiano;Felicità;Toxic;I Want It That Way;Everybody`,2:`Kaybolan Yıllar;Haydi Gel Benimle Ol;Diday Diday Day;Nilüfer|Geceler;Ezhel|Geceler;Yaz Yaz Yaz;Sakin Ol;Tuana;8.15 Vapuru;Bu Kız Beni Görmeli;Suç Bende;Yalan;Köprüaltı;Yalanın Batsın;Sen Yoluna Ben Yoluma;Her Şeyi Yak;Sil Baştan;Cambaz;Zalim;Kırmızı;Seni Kendime Sakladım;Afedersin;Bombabomba.com;Deli;Deli Oğlan;Senden Daha Güzel;Cevapsız Sorular;Evlenmeliyiz;Poşet;Durma Yağmur Durma;Değmesin Ellerimiz;Aşk Kaç Beden Giyer;Hayat Öpücüğü;Unuttun mu Beni;Yeni Biri;İsyan;Bir Güzellik Yap;Giderli Şarkılar;İltimas;Gel;Yankı;Okyanus;Beni Çok Sev;Prens & Prenses;Eteği Belinde;Bir İhtimal Biliyorum;Farkımız Var;Ela;Aya;Küçük Bir Yol;Hay Hay;Ateşe Düştüm;Bi' Tek Ben Anlarım;Affetmem;Pişman Değilim;Sevmeyi Denemedin;Zamansızdık;Arıyo;KTS;Yaşanacaksa;Acıların Kadını;Mamma Mia;Money, Money, Money;Azzurro;Sarà perché ti amo;Non, je ne regrette rien;My Way;Imagine;Oh, Pretty Woman;What a Wonderful World;Smooth Criminal;Bad;They Don't Care About Us;Like a Virgin;La Isla Bonita;Like a Prayer;Hung Up;Girls Just Want to Have Fun;Lionel Richie|Hello;I Just Called to Say I Love You;Careless Whisper;Never Gonna Give You Up;I Wanna Dance with Somebody;Don't Worry Be Happy;Maria Magdalena;Voyage voyage;Live Is Life;99 Luftballons;All That She Wants;Happy Nation;Believe;Can't Get You Out of My Head;Hero;Oops!... I Did It Again;You're Beautiful;Crazy in Love;Single Ladies;Don't Stop the Music;Diamonds;Just Dance;Firework;Roar;Alors on danse;Papaoutai;Je veux;Dernière danse;Sorry;Somebody That I Used to Know;Call Me Maybe;Adele|Hello;Skyfall;Just the Way You Are;Uptown Funk;All of Me;Chandelier;Perfect;Havana;Shallow;bad guy;Señorita;Someone You Loved;Levitating;As It Was;Espresso;BIRDS OF A FEATHER;Die With A Smile;Yesterday;Hey Jude;Let It Be;Another Brick in the Wall;Smoke on the Water;Don't Stop Me Now;I Want to Break Free;The Show Must Go On;Back in Black;Every Breath You Take;Africa;Bon Jovi|It's My Life;Dr. Alban|It's My Life;Sweet Child O' Mine;November Rain;Nothing Else Matters;Losing My Religion;What's Up?;Creep;In the End;Bring Me to Life;Californication;Viva La Vida;Believer;Beggin';Du hast;Rivers of Babylon;Moskau;September;Celebration;Pump Up the Jam;No Limit;The Rhythm of the Night;Scatman;Boom, Boom, Boom, Boom!!;L'amour toujours;One More Time;Get Lucky;Stereo Love;Party Rock Anthem;Lean On;Faded;Summer;Love Generation;Hot;U Can't Touch This;Ice Ice Baby;The Real Slim Shady;Without Me;Lonely;See You Again;Stronger;La Bamba;Volare;Smooth;La Camisa Negra;Bailamos;María`,4:`Kaç Yıl Geçti Aradan;Beni Unutma;Gözlerinin Hapsindeyim;Raptiye Rap Rap;Ayı;Yerine Sevemem;Bir Anda;Detay;Vur Yüreğim;Oh Oh;Gitme;İstanbul'da Sonbahar;Ben Şarkımı Söylerken;Sorma Kalbim;Melek;For Real;Aman Aman;Perişanım Şimdi;Vitrin;Kim Dokunduysa Sana;Pare Pare;Elleri Ellerime;Muamma;Rengarenk;Acımayacak;Hoşça Kal;Vay;Geri Dönüş Olsa;Es;Öyle Dertli;Yürek;Ya Ya Ya Ya;Vaziyetler;Alt Dudak;Mor;Janti;Çay Simit;Nabız;Efsane Sensin;Geliyorum Yanına;Perişanım;Coş Dalgalan;Yalancı;İmdat;Feryat;Bundan Böyle;Azar Azar;Lan;Tek Başıma;Rüya;Umrumda Değil;Yaz Aşkım;Aşk Her Şeyi Affeder mi;Cartel;Rakkas;Kavak Yelleri;Derdim Olsun;Jailhouse Rock;Respect;Mrs. Robinson;Bridge Over Troubled Water;Ain't No Sunshine;Rocket Man;Superstition;SOS;Chiquitita;Just Can't Get Enough;In the Air Tonight;I Like Chopin;I'm Still Standing;Time After Time;All Night Long;Holiday;Into the Groove;Papa Don't Preach;Kiss;Faith;It's a Sin;The Look;Listen to Your Heart;Personal Jesus;Another Day in Paradise;Earth Song;Joyride;The Sign;Go West;Man! I Feel Like a Woman!;Genie in a Bottle;Feel;Cry Me a River;Beautiful;Say It Right;Party in the U.S.A.;Royals;Can't Feel My Face;Watermelon Sugar;drivers license;good 4 u;Anti-Hero;Ordinary;thank u, next;Love Yourself;Blank Space;Love Story;Twist and Shout;She Loves You;The House of the Rising Sun;Paint It Black;Here Comes the Sun;Space Oddity;Angie;Wish You Were Here;Heroes;Heart of Glass;Message in a Bottle;Should I Stay or Should I Go;Let's Dance;Radio Ga Ga;Summer of '69;Paradise City;Aerosmith|Crazy;Gnarls Barkley|Crazy;Basket Case;Don't Look Back in Anger;Song 2;Iris;Otherside;Yellow;Beautiful Day;How You Remind Me;Can't Stop;Clocks;Mr. Brightside;Fix You;Sex on Fire;Uprising;Radioactive;Do I Wanna Know?;Come as You Are;Boogie Wonderland;Don't Stop 'Til You Get Enough;Ride on Time;Children;Insomnia;Around the World;Better Off Alone;Satisfaction;Don't You Worry Child;Closer;The Business;Men In Black;No Scrubs;Stan;Survivor;Hey Ya!;Where Is the Love?;Apologize;No One;Hotline Bling;One Dance;God's Plan;Not Like Us;Ojos Así;Maria Maria;Hawái;Tití Me Preguntó;PROVENZA`,5:`Şaşkın;Delisin;Olmaz Olsun;Ali Yazar Veli Bozar;Sufi;Gir Kanıma;Serserim Benim;Yaşandı Bitti;Neden;Mayın Tarlası;Bitti Rüya;Sevda Çiçeği;Yerli Plaka;Hele Bi Gel;İndir;Dibine Kadar;Pembe Mezarlık;Olmamış mı;Suspus;Sadece;Lal;Dönme Dolap;Şirket;Your Song;Lean on Me;Der Kommissar;Remember the Time;Quit Playing Games;Rock DJ;I'm Like a Bird;Don't Know Why;Riders on the Storm;Sultans of Swing;Hold the Line;Under Pressure;Start Me Up;Rebel Yell;Money for Nothing;The Road to Hell;Everybody Hurts;Linger;Pretty Fly;Take Me Out;That's the Way;I Feel Love;Le Freak;Gonna Make You Sweat;Music Sounds Better with You;Played-A-Live;Jump Around;Waterfalls;California Love;Say My Name;Fallin';Thrift Shop;HUMBLE.;Benimle Oynar mısın;Vak The Rock;Mor Menekşe;Ayrılmam;Anladım ki;Sevmek Zamanı;Vurur;Eğrisi Doğrusu;Beni Ağlatma;Dinle;Zor Kadın;Sigara;Belki Alışman Lazım;Küçüğüm;Dilli Düdük;Acısa da Öldürmez;Meczup;Love Me Back;İyileşiyorum;Olsun;Visal;Dudak;Adam;Vazgeçtim Dünyadan;Amatör;Nilüfer;Tainted Love;What's Love Got to Do with It;Rock Me Amadeus;Karma Chameleon;The Way You Make Me Feel;Angels;SexyBack;Maneater;Only Girl;Abracadabra;Light My Fire;A Whiter Shade of Pale;San Francisco;Proud Mary;Whole Lotta Love;Have You Ever Seen the Rain;Roxanne;Call Me;Don't Stop Believin';I Want to Know What Love Is;Fast Car;Under the Bridge;Bitter Sweet Symphony;Yes Sir, I Can Boogie;We Are Family;Lady;Euphoria;Rapper's Delight;The Message;Still D.R.E.;Empire State Of Mind;Chan Chan`};
+const LMAP={};Object.keys(LEV).forEach(d=>LEV[d].split(";").forEach(x=>LMAP[x]=+d));
 const TCAT={trock:"Cem Karaca|Erkin Koray|Barış Manço|Haluk Levent|Şebnem Ferah|Teoman|Athena|Duman|Özlem Tekin|Mor ve Ötesi|maNga|Emre Aydın|Pinhani|Gripin|Model|Halil Sezai|Can Bonomo",trap:"Cartel|Ceza|Ezhel|Murda|BLOK3|Reynmen",arab:"Orhan Gencebay|İbrahim Tatlıses|Müslüm Gürses|Bergen|İsmail YK|Ahmet Kaya"};
 const tcat=a=>Object.keys(TCAT).find(k=>TCAT[k].split("|").includes(a))||"tpop";
-const mk=(l,k)=>{const[y,a,t]=l.split("|");return{y:+y,a,t,k:k||tcat(a),id:a+"|"+t}};
+const mk=(l,k)=>{const[y,a,t]=l.split("|");return{y:+y,a,t,k:k||tcat(a),d:LMAP[a+"|"+t]||LMAP[t]||3,id:a+"|"+t}};
 const SONGS=RAW.split("\n").map(l=>mk(l));
 {let k;INTL.split("\n").forEach(l=>{if(l[0]==="#")k=l.slice(1);else SONGS.push(mk(l,k))})}
 const ALIAS={"MFÖ":["mfo","mazhar"],"İzel Çelik Ercan":["izel","celik","ercan"],"Modern Folk Üçlüsü":["modern folk","aldinc"],"Klips ve Onlar":["klips"],"Oya Bora":["oya","bora"],"Emrah Karaduman":["karaduman","aleyna"]};
@@ -851,7 +855,8 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem("zamane_"+k));ret
 const save=(k,v)=>{try{localStorage.setItem("zamane_"+k,JSON.stringify(v))}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let cfg=Object.assign({mode:"cizgi",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB]},load("cfg",{}));
+let cfg=Object.assign({mode:"cal",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB],levels:[1,2,3,4,5]},load("cfg",{}));
+if(!cfg.v13){cfg.mode="cal";cfg.v13=1}
 let missing=load("missing",[]),played=load("played",[]);
 let G=null;
 
@@ -881,7 +886,7 @@ async function findSong(song){
     if(d&&d.results){reached=true;const r=pick(d.results.map(x=>({url:x.previewUrl,artist:x.artistName||"",title:x.trackName||"",link:x.trackViewUrl,src:"Apple Music"})),song);if(r)return{...r,at:Date.now()}}}catch(e){}
   if(!reached||busy)throw new Error("offline");
   return null}
-const pool=()=>SONGS.filter(s=>!missing.includes(s.id)&&cfg.cats.includes(s.k)&&cfg.eras.some(i=>s.y>=ERAS[i][1]&&s.y<=ERAS[i][2]));
+const pool=()=>SONGS.filter(s=>!missing.includes(s.id)&&cfg.cats.includes(s.k)&&cfg.levels.includes(s.d)&&cfg.eras.some(i=>s.y>=ERAS[i][1]&&s.y<=ERAS[i][2]));
 function markMissing(s){if(!missing.includes(s.id)){missing.push(s.id);save("missing",missing)}}
 function takeSong(){ // aynı oyunda tekrar yok; eski oyunlarda çalınmayanlar önce gelir
   let p=pool().filter(s=>!G.used.includes(s.id));if(!p.length)return null;
@@ -910,25 +915,28 @@ const ICO={play:'<svg viewBox="0 0 24 24"><path d="M7 3.5v17l14-8.5z"/></svg>',p
 function note(t,free){const n=$("#note");if(n)n.textContent=t;if(free&&G){G.free=true;const b=$("#skip");if(b){b.disabled=false;b.textContent="Şarkıyı değiştir"}}}
 
 /* ---------- ana menü ---------- */
-function home(){stop();const saved=load("game",null),n=pool().length;
+function home(){stop();const saved=load("game",null),n=pool().length,cal=cfg.mode==="cal",few=n<(cal?1:cfg.teams.length*6);
   app.innerHTML=`<h1>Zamane</h1><p>Şarkıyı dinle, yılını bul.</p>
   ${saved?`<button class="main" data-a="resume" style="margin-top:8px">Oyuna devam et</button>`:""}
   <h3>Oyun türü</h3><div class="row">
+   <button class="modebtn ${cal?"on":""}" data-a="mode" data-v="cal"><b>Sadece çal</b><span>Uygulama şarkıyı çalar, sen kendi kartlarınla oynarsın. Çözüme basınca yıl görünür.</span></button>
    <button class="modebtn ${cfg.mode==="cizgi"?"on":""}" data-a="mode" data-v="cizgi"><b>Zaman çizgisi</b><span>Şarkıyı kendi kartlarının arasında doğru yere koy.</span></button>
    <button class="modebtn ${cfg.mode==="yil"?"on":""}" data-a="mode" data-v="yil"><b>Yıl avı</b><span>Yılı tahmin et. Ne kadar yakınsan o kadar çok puan.</span></button></div>
-  <h3>Takımlar veya oyuncular</h3><div id="teams">${cfg.teams.map((t,i)=>`<div class="team"><span class="dot" style="background:${TCOL[i]}"></span><input type="text" maxlength="14" value="${esc(t)}" data-i="${i}" aria-label="${i+1}. takımın adı">${cfg.teams.length>1?`<button data-a="del" data-v="${i}" aria-label="Takımı sil">Sil</button>`:""}</div>`).join("")}</div>
+  ${cal?"":`<h3>Takımlar veya oyuncular</h3><div id="teams">${cfg.teams.map((t,i)=>`<div class="team"><span class="dot" style="background:${TCOL[i]}"></span><input type="text" maxlength="14" value="${esc(t)}" data-i="${i}" aria-label="${i+1}. takımın adı">${cfg.teams.length>1?`<button data-a="del" data-v="${i}" aria-label="Takımı sil">Sil</button>`:""}</div>`).join("")}</div>
   ${cfg.teams.length<6?`<button data-a="add">Takım ekle</button>`:""}
   <h3>${cfg.mode==="cizgi"?"Kaç kart toplayan kazanır?":"Herkes kaç şarkı dinlesin?"}</h3>
-  <div class="row eq">${(cfg.mode==="cizgi"?[5,7,10]:[4,6,10]).map(v=>`<button class="${(cfg.mode==="cizgi"?cfg.goal:cfg.rounds)===v?"on":""}" data-a="goal" data-v="${v}">${v}</button>`).join("")}</div>
+  <div class="row eq">${(cfg.mode==="cizgi"?[5,7,10]:[4,6,10]).map(v=>`<button class="${(cfg.mode==="cizgi"?cfg.goal:cfg.rounds)===v?"on":""}" data-a="goal" data-v="${v}">${v}</button>`).join("")}</div>`}
   <h3>Müzik türü</h3><div class="row eq" style="margin-bottom:8px">${[["Hepsi","all"],["Sadece Türkçe","tr"],["Sadece yabancı","yb"]].map(q=>`<button data-a="catset" data-v="${q[1]}">${q[0]}</button>`).join("")}</div>
   <div class="row">${CATS.map(c=>`<button class="${cfg.cats.includes(c[0])?"on":""}" data-a="cat" data-v="${c[0]}" aria-pressed="${cfg.cats.includes(c[0])}">${esc(c[1])} <small>${SONGS.filter(s=>s.k===c[0]).length}</small></button>`).join("")}</div>
+  <h3>Zorluk</h3><div class="row">${LEVELS.map((l,i)=>`<button class="${cfg.levels.includes(i+1)?"on":""}" data-a="lev" data-v="${i+1}" aria-pressed="${cfg.levels.includes(i+1)}">${l} <small>${SONGS.filter(s=>s.d===i+1).length}</small></button>`).join("")}</div>
   <h3>Dönemler</h3><div class="row">${ERAS.map((e,i)=>`<button class="${cfg.eras.includes(i)?"on":""}" data-a="era" data-v="${i}" aria-pressed="${cfg.eras.includes(i)}">${e[0]}</button>`).join("")}</div>
   <p class="small" style="margin-top:10px">Seçimine uyan ${n} şarkı var.</p>
-  <button class="main" data-a="start" ${n<cfg.teams.length*6?"disabled":""}>Yeni oyun başlat</button>
-  ${n<cfg.teams.length*6?`<p class="small" style="margin-top:8px">Bu kadar takım için daha fazla tür veya dönem seç.</p>`:""}
+  <button class="main" data-a="start" ${few?"disabled":""}>${cal?"Şarkıları başlat":"Yeni oyun başlat"}</button>
+  ${few?`<p class="small" style="margin-top:8px">${cal?"En az bir tür, bir zorluk ve bir dönem seç.":"Bu kadar takım için daha fazla tür, zorluk veya dönem seç."}</p>`:""}
   <div class="foot"><div class="row" style="justify-content:center"><button data-a="rules">Nasıl oynanır?</button><button data-a="check">Şarkıları kontrol et</button></div>
   <p class="small" style="margin-top:14px">Şarkı önizlemeleri: Deezer ve Apple Music<br>Sürüm ${VERSION}</p></div>`}
 function rules(){app.innerHTML=`<h2>Nasıl oynanır?</h2>
+ <h3>Sadece çal</h3><p>Kendi kartlarınla oynarken kullan. Uygulama şarkıyı çalar. Herkes kararını verince “Çözümü göster”e dokun: yıl, şarkının adı ve söyleyen görünür. Sonra “Sıradaki şarkı” ile devam et.</p>
  <h3>Zaman çizgisi</h3><ol><li>Her takım bir kartla başlar. Kartta bir şarkının çıkış yılı yazar.</li><li>Sıra sendeyse plağa dokun ve şarkıyı dinle.</li><li>Şarkının, kartlarının neresine geleceğini seç: daha eski mi, daha yeni mi, yoksa ikisinin arasında mı?</li><li>Kartı aç. Yer doğruysa kart senin olur, yanlışsa gider.</li><li>Hedef sayıya ulaşan olunca tur tamamlanır. En çok kartı olan kazanır.</li></ol>
  <h3>Yıldızlar</h3><ul><li>Herkes 2 yıldızla başlar. En fazla 5 yıldızın olabilir.</li><li>Kart açılmadan önce hem şarkının adını hem de söyleyeni bilirsen 1 yıldız kazanırsın.</li><li>1 yıldız vererek şarkıyı değiştirebilirsin.</li><li>Başka bir takımın yeri yanlış seçtiğini düşünüyorsan 1 yıldız verip itiraz edebilirsin. Sen haklıysan kart senin olur.</li></ul>
  <h3>Yıl avı</h3><p>Tam yılı bilirsen 5 puan alırsın. 1 yıl farkta 4, 3 yıla kadar farkta 3, 5 yıla kadar farkta 2, 10 yıla kadar farkta 1 puan var. Şarkıyı ve söyleyeni bilene 1 puan daha verilir.</p>
@@ -946,22 +954,26 @@ async function check(){const me=++checking;const old=missing;missing=[];const li
 /* ---------- oyun ---------- */
 const persist=()=>{if(G)save("game",{...G,phase:G.phase==="reveal"?"reveal":"place"})};
 function start(){save("cfg",cfg);
-  G={mode:cfg.mode,goal:cfg.goal,rounds:cfg.rounds,used:[],turn:0,round:1,cur:null,teams:cfg.teams.map((n,i)=>({n:n.trim()||"Takım "+(i+1),c:TCOL[i],cards:[],stars:2,pts:0})),phase:"place"};
+  G={mode:cfg.mode,goal:cfg.goal,rounds:cfg.rounds,used:[],turn:0,round:1,cur:null,teams:(cfg.mode==="cal"?[]:cfg.teams).map((n,i)=>({n:n.trim()||"Takım "+(i+1),c:TCOL[i],cards:[],stars:2,pts:0})),phase:"place"};
   if(G.mode==="cizgi")G.teams.forEach(t=>t.cards.push(takeSong()));
   preload();newTurn()}
 async function newTurn(){stop();Object.assign(G,{cur:null,phase:"place",sel:null,ch:null,chSel:null,picking:false,free:false,knew:false,guess:1998,res:null});draw();
   const g=G;try{const c=await(nextP||fetchNext());if(G!==g)return;
     if(!c){finish();return}
-    G.cur=c;au.src=c.rec.url;au.load();persist();preload();draw()
+    G.cur=c;au.src=c.rec.url;au.load();persist();preload();draw();if(G.mode==="cal")au.play().catch(()=>{})
   }catch(e){if(G!==g)return;nextP=null;G.err=true;draw();G.err=false}}
 const T=()=>G.teams[G.turn];
 const fits=(cards,i,y)=>(i===0||cards[i-1].y<=y)&&(i===cards.length||y<=cards[i].y);
 const cardH=s=>`<div class="card" style="background:${col(s.y)}"><b>${s.y}</b><span>${esc(s.t)}<small>${esc(s.a)}</small></span></div>`;
 function scoreH(){return`<div class="score">${G.teams.map((t,i)=>`<div class="chip" style="${i===G.turn?"border-color:"+t.c:""}"><span style="color:${t.c}">${esc(t.n)}</span> ${G.mode==="cizgi"?`${t.cards.length} kart, ${t.stars} ★`:`${t.pts} puan`}</div>`).join("")}</div>`}
+const discH=(ready,playing,c)=>`<button class="disc ${playing?"spin":""}" style="--c:${c}" data-a="play" aria-label="${playing?"Durdur":"Şarkıyı çal"}" ${ready?"":"disabled"}><i>${playing?ICO.pause:ICO.play}</i></button><div class="bar"><div></div></div>`;
 function draw(){const t=T(),cz=G.mode==="cizgi";
   if(G.phase==="reveal"){drawReveal();return}
   if(G.err){app.innerHTML=scoreH()+`<h2 style="margin-top:20px">Şarkı yüklenemedi</h2><p>İnternet bağlantını kontrol et, sonra tekrar dene.</p><button class="main" data-a="retry">Tekrar dene</button><p></p><button data-a="quit">Ana menü</button>`;return}
   const ready=!!G.cur,playing=!au.paused;
+  if(G.mode==="cal"){app.innerHTML=`<div class="stage" style="position:static;max-width:560px;margin:0 auto"><h2>${G.round}. şarkı</h2>${discH(ready,playing,"var(--sun)")}
+   <p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p>
+   <button class="main" data-a="open" ${ready?"":"disabled"}>Çözümü göster</button><div class="row eq" style="margin-top:10px"><button id="skip" data-a="skip" ${ready?"":"disabled"}>Şarkıyı değiştir</button><button data-a="quit">Menü</button></div></div>`;return}
   let right;
   if(cz){const sl=i=>{const txt=G.sel===i?"Seçilen yer":G.chSel===i?"İtiraz edenin yeri":i===0?"Daha eski":i===t.cards.length?"Daha yeni":"Araya koy";
       return`<button class="slot ${G.sel===i?"sel":""} ${G.chSel===i?"ch":""}" data-a="slot" data-v="${i}" ${ready?"":"disabled"}>${txt}</button>`};
@@ -976,6 +988,7 @@ function draw(){const t=T(),cz=G.mode==="cizgi";
    ${G.picking||G.ch!=null?"":`<button id="skip" data-a="skip" ${ready&&(G.free||!cz||t.stars>0)?"":"disabled"}>Şarkıyı değiştir${cz&&!G.free?" (1 ★)":""}</button> `}<button data-a="quit">Menü</button></div><div>${right}</div></div>`}
 function open_(){const t=T(),s=G.cur.song;G.phase="reveal";
   if(!played.includes(s.id))played.push(s.id);save("played",played);
+  if(G.mode==="cal"){persist();draw();scrollTo(0,0);return}
   if(G.mode==="cizgi"){const ok=fits(t.cards,G.sel,s.y);
     if(G.ch!=null)G.teams[G.ch].stars--;
     if(ok){t.cards.splice(G.sel,0,s);G.res={ok:true,m:`Doğru yer! Kartı alan: ${t.n}`}}
@@ -985,6 +998,9 @@ function open_(){const t=T(),s=G.cur.song;G.phase="reveal";
     G.res={ok:p>0,m:d===0?"Tam isabet! 5 puan.":`Tahmin: ${G.guess}, fark ${d} yıl. ${p?p+" puan.":"Puan yok."}`}}
   persist();draw();scrollTo(0,0)}
 function drawReveal(){const s=G.cur.song,r=G.cur.rec,cz=G.mode==="cizgi";
+  if(G.mode==="cal"){app.innerHTML=`<div class="stage" style="position:static;max-width:560px;margin:0 auto"><div class="big" style="background:${col(s.y)}"><b style="font-size:104px">${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
+   <button class="main" data-a="next">Sıradaki şarkı</button>${discH(true,!au.paused,col(s.y))}
+   ${/^https:/.test(r.link||"")?`<p><a href="${esc(r.link)}" target="_blank" rel="noopener">Şarkının tamamı: ${esc(r.src)}</a></p>`:""}<button data-a="quit">Menü</button></div>`;return}
   app.innerHTML=scoreH()+`<div style="max-width:560px;margin:0 auto"><div class="big" style="background:${col(s.y)}"><b>${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
   <div class="res" role="status" style="background:${G.res.ok?"var(--ok)":"var(--no)"}">${esc(G.res.m)}</div>
   <button class="${G.knew?"on":""}" style="width:100%" data-a="knew" aria-pressed="${G.knew}">${G.knew?"✓ ":""}Şarkıyı ve söyleyeni bildi (${cz?"+1 ★":"+1 puan"})</button>
@@ -993,17 +1009,19 @@ function drawReveal(){const s=G.cur.song,r=G.cur.rec,cz=G.mode==="cizgi";
 function knew(){const t=T();if(G.mode==="yil")t.pts+=G.knew?-1:1;
   else if(!G.knew){G.gave=t.stars<5;if(G.gave)t.stars++}else if(G.gave)t.stars--;
   G.knew=!G.knew;persist();draw()}
-function next(){G.turn++;if(G.turn>=G.teams.length){G.turn=0;G.round++;
+function next(){if(G.mode==="cal"){G.round++;newTurn();scrollTo(0,0);return}
+  G.turn++;if(G.turn>=G.teams.length){G.turn=0;G.round++;
     if(G.mode==="cizgi"?G.teams.some(t=>t.cards.length>=G.goal):G.round>G.rounds){finish();return}}
   newTurn();scrollTo(0,0)}
-function finish(){stop();const cz=G.mode==="cizgi",v=t=>cz?t.cards.length*10+t.stars:t.pts;
+function finish(){stop();if(G.mode==="cal"){save("game",null);G=null;app.innerHTML=`<h1 style="margin-top:30px">Şarkılar bitti</h1><p>Seçtiğin bütün şarkılar çalındı.</p><button class="main" data-a="start">Baştan başla</button><p></p><button data-a="home" style="width:100%">Ana menü</button>`;return}
+  const cz=G.mode==="cizgi",v=t=>cz?t.cards.length*10+t.stars:t.pts;
   const r=[...G.teams].sort((a,b)=>v(b)-v(a)),w=r.filter(t=>v(t)===v(r[0]));save("game",null);
   app.innerHTML=`<h1 style="margin-top:30px">${r.length===1?"Oyun bitti":w.length>1?"Berabere!":esc(w[0].n)+" kazandı!"}</h1><h3>Sonuç</h3>${r.map((t,i)=>`<div class="card" style="background:${t.c};margin-bottom:8px"><b>${1+r.findIndex(x=>v(x)===v(t))}.</b><span style="font-size:20px">${esc(t.n)}<small>${cz?`${t.cards.length} kart, ${t.stars} yıldız`:t.pts+" puan"}</small></span></div>`).join("")}
   <p></p><button class="main" data-a="start">Bir daha oyna</button><p></p><button data-a="home" style="width:100%">Ana menü</button>`;G=null;scrollTo(0,0)}
 
 const A={
  mode:v=>{cfg.mode=v;home()},goal:v=>{cfg[cfg.mode==="cizgi"?"goal":"rounds"]=+v;home()},
- cat:v=>{cfg.cats=cfg.cats.includes(v)?cfg.cats.filter(x=>x!==v):[...cfg.cats,v];home()},catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:[...TR,...YB];home()},
+ lev:v=>{v=+v;cfg.levels=cfg.levels.includes(v)?cfg.levels.filter(x=>x!==v):[...cfg.levels,v];home()},cat:v=>{cfg.cats=cfg.cats.includes(v)?cfg.cats.filter(x=>x!==v):[...cfg.cats,v];home()},catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:[...TR,...YB];home()},
  era:v=>{v=+v;cfg.eras=cfg.eras.includes(v)?cfg.eras.filter(x=>x!==v):[...cfg.eras,v];home()},
  add:()=>{let k=cfg.teams.length+1;while(cfg.teams.includes("Takım "+k))k++;cfg.teams.push("Takım "+k);home()},del:v=>{cfg.teams.splice(+v,1);home()},
  start,rules,check,home:()=>{checking++;save("cfg",cfg);home()},
