@@ -13,7 +13,7 @@
 :root{--bg:#0d3b3f;--bg2:#125056;--line:#2a6b70;--ink:#fff8e8;--soft:#b9d6d2;--sun:#ffc93c;--dark:#0a2c2f;--coral:#ff6f4e;--ok:#3ecf8e;--no:#ff5d6c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.4}
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #app{max-width:1080px;margin:0 auto;padding:16px}
 h1{font-size:54px;line-height:1;margin:14px 0 4px;font-weight:900;letter-spacing:-1px;color:var(--sun)}
 h2{font-size:25px;margin:0 0 10px;font-weight:800;line-height:1.2}
@@ -67,7 +67,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 .w,.myst,.ends,.after{display:none}
 .act .row{margin-top:8px}
 .new{outline:5px solid var(--ok);outline-offset:-1px}
-@media(min-width:760px){
+@media all{
 #app.wide{max-width:1500px}
 #app.wide .game.cz{display:block}
 .cz .stage{position:static;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
@@ -93,6 +93,63 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 .cz .act .main{flex:2}.cz .act .row{flex:1;margin:0!important}.cz .act .row button{min-height:58px}
 .after{display:block;margin-top:22px}
 }
+/* oyun ekrana sığar, yalnızca kart sırası kayar */
+#app.wide{user-select:none;-webkit-user-select:none;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;padding:10px 14px;overflow:hidden}
+#app.wide .score{flex:none}
+#app.wide .game.cz{flex:1;min-height:0;display:grid;margin-top:6px;gap:10px 20px;grid-template-columns:1fr auto 1fr;grid-template-rows:auto minmax(0,1fr) auto;align-items:center}
+.cz .stage,.cz .body{display:contents}
+.cz .panel{grid-column:1/-1;align-self:stretch;margin:0;display:flex;flex-direction:column;min-height:0;min-width:0;padding:10px 12px}
+.panel h2{flex:none;font-size:22px;margin-bottom:4px}
+.panel .tl{flex:1;min-height:0;max-height:300px;margin:auto 0;overscroll-behavior:contain}
+.tl{-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.panel .card b,.after .card b{font-size:min(39cqw,16vh)}
+.cz .act{grid-column:1/-1;margin:0;padding:0 0 4px;align-items:center;flex-wrap:wrap}.cz .act p{margin:0}
+.cz .lft{grid-column:1;grid-row:1}.cz .mid{grid-column:2;grid-row:1}.cz .rgt{grid-column:3;grid-row:1}
+.cz .myst{grid-column:1;grid-row:1;justify-self:end;margin:0;position:relative;z-index:2}
+.cz .myst.drag{position:fixed;z-index:9;justify-self:start;align-self:start}
+.rv{max-width:560px;margin:0 auto;width:100%}
+#app.wide .rv{max-width:1100px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:8px auto 0;flex:none}
+#app.wide .rv>*{margin:0}
+#app.wide .rv .big{grid-row:1/4;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:12px}
+#app.wide .rv p{grid-column:1/-1;order:9}
+#app.wide .after{flex:1;min-height:0;margin-top:8px;display:flex;flex-direction:column}
+#app.wide .after h3{margin:0 0 4px}
+.after .tl{flex:1;min-height:0;max-height:260px}
+@media(max-width:759px) and (orientation:portrait){
+#app.wide .game.cz{grid-template-columns:1fr auto;grid-template-rows:auto auto minmax(0,1fr) auto}
+.cz .stage h2{font-size:25px}.cz .stage .mid{grid-column:1/-1;grid-row:2;position:relative}
+.cz .rgt{grid-row:1;grid-column:2;flex-direction:row}.cz .rgt button{padding:8px 11px;font-size:14px;min-height:44px}
+.cz .lft .small{font-size:13px;margin:0}.cz .disc{width:min(23vh,210px)}
+.cz .myst{grid-column:2;grid-row:2;align-self:end;width:62px;height:78px;font-size:38px}
+.panel .card,.after .card{min-width:92px}.panel .tl{gap:4px}.panel .slot{flex-basis:34px;width:34px}.panel .slot.sel,.panel .slot.ch{flex-basis:64px;width:64px}
+.act .row button{padding:11px 8px}
+#app.wide .rv{grid-template-columns:1fr}#app.wide .rv .big{grid-row:auto}#app.wide .rv .big b{font-size:64px}
+}
+@media(max-width:759px) and (max-height:620px) and (orientation:portrait){
+#app.wide .game.cz{gap:6px 10px}.cz .disc{min-width:0;width:100px;margin:4px auto 6px}.cz .lft .small,.panel h2{display:none}.cz .act .main,.cz .act .row button{min-height:46px;padding:6px}
+#app.wide .rv .big b{font-size:44px}#app.wide .rv .big strong{font-size:18px;margin:0}#app.wide .rv p{display:none}#app.wide .rv button,#app.wide .rv .res{min-height:44px;padding:7px 12px;font-size:16px}
+}
+@media(max-height:540px) and (orientation:landscape){
+#app.wide{padding:6px 12px}
+#app.wide .chip{padding:2px 10px;font-size:14px}#app.wide .score{padding-bottom:0}
+#app.wide .game.cz{grid-template-columns:auto auto auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:6px 16px;margin-top:4px}
+.cz .stage h2{font-size:21px;margin:0}.cz .lft .small{margin:0;font-size:13px}
+.cz .myst{grid-column:2;width:56px;height:72px;font-size:34px}.cz .mid{grid-column:3}
+.cz .disc{width:78px;min-width:0;margin:4px auto 6px;box-shadow:0 0 0 3px var(--dark)}.cz .bar{height:4px;margin:0}
+.cz .rgt{grid-column:5;gap:4px}.cz .rgt button{min-height:40px;padding:4px 12px;font-size:14px}
+.cz .act{grid-row:1;grid-column:4;gap:6px;padding:0}.cz .act .main,.cz .act .row button{min-height:46px;font-size:16px;padding:6px 10px}
+.cz .panel{grid-row:2;padding:4px 10px;border-radius:14px}.panel h2{font-size:16px;margin:0}.ends{font-size:12px;line-height:1.1}
+.panel .tl,.after .tl{padding:4px}
+#app.wide .rv{gap:6px 12px;margin-top:4px}#app.wide .rv p{display:none}#app.wide .rv .big{padding:4px}#app.wide .rv .big b{font-size:50px}#app.wide .rv .big strong{font-size:18px;margin:0}
+#app.wide .rv button,#app.wide .rv .res{min-height:42px;padding:6px 12px;font-size:16px}
+.disc{width:min(40vh,210px)}#app .cal2 .big b{font-size:64px!important}.cal2 .big{padding:8px;margin:0 0 8px}.cal2 .disc{width:84px}.cal2 p{display:none}#app:has(.cal2){padding:6px 12px}
+}
+/* ana menü geniş ekranda sütunlara ayrılır */
+@media(min-width:760px),(orientation:landscape) and (min-width:560px){
+#app.home{max-width:1300px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
+#app.home>.full{grid-column:1/-1}#app.home h1{font-size:46px;margin:0}#app.home h3{margin:12px 0 6px}
+#app.home .sec button{min-height:44px;padding:7px 13px}#app.home .foot{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -100,7 +157,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.4";
+const VERSION="1.5";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -884,7 +941,7 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem("zamane_"+k));ret
 const save=(k,v)=>{try{localStorage.setItem("zamane_"+k,JSON.stringify(v))}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let cfg=Object.assign({mode:"cizgi",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB],levels:[1,2,3,4,5]},load("cfg",{}));
+let cfg=Object.assign({mode:"cizgi",teams:["Takım 1","Takım 2"],goal:7,stars:2,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB],levels:[1,2,3,4,5]},load("cfg",{}));
 if(!cfg.v14){cfg.mode="cizgi";cfg.v14=1}
 let missing=load("missing",[]),played=load("played",[]);
 let G=null;
@@ -944,7 +1001,7 @@ const ICO={play:'<svg viewBox="0 0 24 24"><path d="M7 3.5v17l14-8.5z"/></svg>',p
 function note(t,free){const n=$("#note");if(n)n.textContent=t;if(free&&G){G.free=true;const b=$("#skip");if(b){b.disabled=false;b.textContent="Şarkıyı değiştir"}}}
 
 /* ---------- ana menü ---------- */
-function home(){stop();app.classList.remove("wide");const saved=load("game",null),n=pool().length,cal=cfg.mode==="cal",few=n<(cal?1:cfg.teams.length*6);
+function home(){stop();app.className="home";const saved=load("game",null),n=pool().length,cal=cfg.mode==="cal",few=n<(cal?1:cfg.teams.length*6);
   app.innerHTML=`<h1>Zamane</h1><p>Şarkıyı dinle, yılını bul.</p>
   ${saved?`<button class="main" data-a="resume" style="margin-top:8px">Oyuna devam et</button>`:""}
   <h3>Oyun türü</h3><div class="row">
@@ -955,23 +1012,26 @@ function home(){stop();app.classList.remove("wide");const saved=load("game",null
   ${cfg.teams.length<6?`<button data-a="add">Takım ekle</button>`:""}
   <h3>${cfg.mode==="cizgi"?"Kaç kart toplayan kazanır?":"Herkes kaç şarkı dinlesin?"}</h3>
   <div class="row eq">${(cfg.mode==="cizgi"?[5,7,10]:[4,6,10]).map(v=>`<button class="${(cfg.mode==="cizgi"?cfg.goal:cfg.rounds)===v?"on":""}" data-a="goal" data-v="${v}">${v}</button>`).join("")}</div>`}
+  ${cfg.mode==="cizgi"?`<h3>Başlangıçta kaç yıldız olsun?</h3><div class="row eq">${[0,1,2,3,5].map(v=>`<button class="${cfg.stars===v?"on":""}" data-a="stars" data-v="${v}">${v} ★</button>`).join("")}</div>`:""}
+  <h3>Zorluk</h3><div class="row">${LEVELS.map((l,i)=>`<button class="${cfg.levels.includes(i+1)?"on":""}" data-a="lev" data-v="${i+1}" aria-pressed="${cfg.levels.includes(i+1)}">${l} <small>${SONGS.filter(s=>s.d===i+1).length}</small></button>`).join("")}</div>
   <h3>Müzik türü</h3><div class="row eq" style="margin-bottom:8px">${[["Hepsi","all"],["Sadece Türkçe","tr"],["Sadece yabancı","yb"]].map(q=>`<button data-a="catset" data-v="${q[1]}">${q[0]}</button>`).join("")}</div>
   <div class="row">${CATS.map(c=>`<button class="${cfg.cats.includes(c[0])?"on":""}" data-a="cat" data-v="${c[0]}" aria-pressed="${cfg.cats.includes(c[0])}">${esc(c[1])} <small>${SONGS.filter(s=>s.k===c[0]).length}</small></button>`).join("")}</div>
-  <h3>Zorluk</h3><div class="row">${LEVELS.map((l,i)=>`<button class="${cfg.levels.includes(i+1)?"on":""}" data-a="lev" data-v="${i+1}" aria-pressed="${cfg.levels.includes(i+1)}">${l} <small>${SONGS.filter(s=>s.d===i+1).length}</small></button>`).join("")}</div>
   <h3>Dönemler</h3><div class="row">${ERAS.map((e,i)=>`<button class="${cfg.eras.includes(i)?"on":""}" data-a="era" data-v="${i}" aria-pressed="${cfg.eras.includes(i)}">${e[0]}</button>`).join("")}</div>
   <p class="small" style="margin-top:10px">Seçimine uyan ${n} şarkı var.</p>
   <button class="main" data-a="start" ${few?"disabled":""}>${cal?"Şarkıları başlat":"Yeni oyun başlat"}</button>
   ${few?`<p class="small" style="margin-top:8px">${cal?"En az bir tür, bir zorluk ve bir dönem seç.":"Bu kadar takım için daha fazla tür, zorluk veya dönem seç."}</p>`:""}
   <div class="foot"><div class="row" style="justify-content:center"><button data-a="rules">Nasıl oynanır?</button><button data-a="check">Şarkıları kontrol et</button></div>
-  <p class="small" style="margin-top:14px">Şarkı önizlemeleri: Deezer ve Apple Music<br>Sürüm ${VERSION}</p></div>`}
-function rules(){app.innerHTML=`<h2>Nasıl oynanır?</h2>
+  <p class="small" style="margin-top:14px">Şarkı önizlemeleri: Deezer ve Apple Music<br>Sürüm ${VERSION}</p></div>`;
+  let sec=null;[...app.children].forEach(e=>{if(e.tagName==="H3"){sec=document.createElement("div");sec.className="sec";e.before(sec);sec.append(e)}
+    else if(!sec||e.matches(".main,.foot,p")){sec=null;e.classList.add("full")}else sec.append(e)})}
+function rules(){app.className="";app.innerHTML=`<h2>Nasıl oynanır?</h2>
  <h3>Sadece çal</h3><p>Kendi kartlarınla oynarken kullan. Uygulama şarkıyı çalar. Herkes kararını verince “Çözümü göster”e dokun: yıl, şarkının adı ve söyleyen görünür. Sonra “Sıradaki şarkı” ile devam et.</p>
- <h3>Zaman çizgisi</h3><ol><li>Her takım bir kartla başlar. Kartta bir şarkının çıkış yılı yazar.</li><li>Sıra sendeyse plağa dokun ve şarkıyı dinle.</li><li>Tablette “?” kartını sürükle ya da istediğin yere dokun. Şarkının, kartlarının neresine geleceğini seç: daha eski mi, daha yeni mi, yoksa ikisinin arasında mı?</li><li>Kartı aç. Yer doğruysa kart senin olur, yanlışsa gider.</li><li>Hedef sayıya ulaşan olunca tur tamamlanır. En çok kartı olan kazanır.</li></ol>
- <h3>Yıldızlar</h3><ul><li>Herkes 2 yıldızla başlar. En fazla 5 yıldızın olabilir.</li><li>Kart açılmadan önce hem şarkının adını hem de söyleyeni bilirsen 1 yıldız kazanırsın.</li><li>1 yıldız vererek şarkıyı değiştirebilirsin.</li><li>Başka bir takımın yeri yanlış seçtiğini düşünüyorsan 1 yıldız verip itiraz edebilirsin. Sen haklıysan kart senin olur.</li></ul>
+ <h3>Zaman çizgisi</h3><ol><li>Her takım bir kartla başlar. Kartta bir şarkının çıkış yılı yazar.</li><li>Sıra sendeyse plağa dokun ve şarkıyı dinle.</li><li>“?” kartını sürükle ya da istediğin yere dokun. Şarkının, kartlarının neresine geleceğini seç: daha eski mi, daha yeni mi, yoksa ikisinin arasında mı?</li><li>Kartı aç. Yer doğruysa kart senin olur, yanlışsa gider.</li><li>Hedef sayıya ulaşan olunca tur tamamlanır. En çok kartı olan kazanır.</li></ol>
+ <h3>Yıldızlar</h3><ul><li>Oyuna kaç yıldızla başlanacağını menüden seçersin. En fazla 5 yıldızın olabilir.</li><li>Kart açılmadan önce hem şarkının adını hem de söyleyeni bilirsen 1 yıldız kazanırsın. Kart açılınca “Adını ve söyleyeni bildi” düğmesine dokun.</li><li>1 yıldız vererek şarkıyı değiştirebilirsin.</li><li>Başka bir takımın yeri yanlış seçtiğini düşünüyorsan 1 yıldız verip itiraz edebilirsin. Sen haklıysan kart senin olur.</li></ul>
  <h3>Yıl avı</h3><p>Tam yılı bilirsen 5 puan alırsın. 1 yıl farkta 4, 3 yıla kadar farkta 3, 5 yıla kadar farkta 2, 10 yıla kadar farkta 1 puan var. Şarkıyı ve söyleyeni bilene 1 puan daha verilir.</p>
  <button class="main" data-a="home">Ana menüye dön</button>`;scrollTo(0,0)}
 let checking=0;
-async function check(){const me=++checking;const old=missing;missing=[];const list=pool();missing=old;let done=0,off=0;const miss=[],q=[...list];
+async function check(){app.className="";const me=++checking;const old=missing;missing=[];const list=pool();missing=old;let done=0,off=0;const miss=[],q=[...list];
   app.innerHTML=`<h2>Şarkılar kontrol ediliyor</h2><p>Her şarkının dinlenebilir olup olmadığına bakılıyor. Yaklaşık ${Math.ceil(list.length/150)} dakika sürer.</p><p class="yr" id="cn">0</p><p>/ ${list.length} şarkı</p><button data-a="home">Vazgeç</button>`;
   const work=async()=>{while(q.length&&me===checking&&off<9){const s=q.shift();try{const r=await findSong(s);if(!r)miss.push(s);off=0}catch(e){off++;q.push(s);await new Promise(r=>setTimeout(r,2500));continue}
      done++;const c=$("#cn");if(c)c.textContent=done;await new Promise(r=>setTimeout(r,500))}};
@@ -983,7 +1043,7 @@ async function check(){const me=++checking;const old=missing;missing=[];const li
 /* ---------- oyun ---------- */
 const persist=()=>{if(G)save("game",{...G,phase:G.phase==="reveal"?"reveal":"place"})};
 function start(){save("cfg",cfg);
-  G={mode:cfg.mode,goal:cfg.goal,rounds:cfg.rounds,used:[],turn:0,round:1,cur:null,teams:(cfg.mode==="cal"?[]:cfg.teams).map((n,i)=>({n:n.trim()||"Takım "+(i+1),c:TCOL[i],cards:[],stars:2,pts:0})),phase:"place"};
+  G={mode:cfg.mode,goal:cfg.goal,rounds:cfg.rounds,used:[],turn:0,round:1,cur:null,teams:(cfg.mode==="cal"?[]:cfg.teams).map((n,i)=>({n:n.trim()||"Takım "+(i+1),c:TCOL[i],cards:[],stars:cfg.stars,pts:0})),phase:"place"};
   if(G.mode==="cizgi")G.teams.forEach(t=>t.cards.push(takeSong()));
   preload();newTurn()}
 async function newTurn(){stop();Object.assign(G,{cur:null,phase:"place",sel:null,ch:null,chSel:null,picking:false,free:false,knew:false,guess:1998,res:null});draw();
@@ -996,7 +1056,7 @@ const fits=(cards,i,y)=>(i===0||cards[i-1].y<=y)&&(i===cards.length||y<=cards[i]
 const cardH=(s,n)=>`<div class="card ${n?"new":""}" style="background:${col(s.y)}"><b>${s.y}</b><span>${esc(s.t)}<small>${esc(s.a)}</small></span></div>`;
 function scoreH(){return`<div class="score">${G.teams.map((t,i)=>`<div class="chip" style="${i===G.turn?"border-color:"+t.c:""}"><span style="color:${t.c}">${esc(t.n)}</span> ${G.mode==="cizgi"?`${t.cards.length} kart, ${t.stars} ★`:`${t.pts} puan`}</div>`).join("")}</div>`}
 const discH=(ready,playing,c)=>`<button class="disc ${playing?"spin":""}" style="--c:${c}" data-a="play" aria-label="${playing?"Durdur":"Şarkıyı çal"}" ${ready?"":"disabled"}><i>${playing?ICO.pause:ICO.play}</i></button><div class="bar"><div></div></div>`;
-function draw(){const t=T(),cz=G.mode==="cizgi";app.classList.toggle("wide",cz);
+function draw(){const t=T(),cz=G.mode==="cizgi";app.classList.toggle("wide",cz&&!G.err);app.classList.remove("home");
   if(G.phase==="reveal"){drawReveal();return}
   if(G.err){app.innerHTML=scoreH()+`<h2 style="margin-top:20px">Şarkı yüklenemedi</h2><p>İnternet bağlantını kontrol et, sonra tekrar dene.</p><button class="main" data-a="retry">Tekrar dene</button><p></p><button data-a="quit">Ana menü</button>`;return}
   const ready=!!G.cur,playing=!au.paused;
@@ -1012,9 +1072,9 @@ function draw(){const t=T(),cz=G.mode==="cizgi";app.classList.toggle("wide",cz);
       `<button class="main" data-a="open" ${G.sel===null||(G.ch!=null&&G.chSel===null)?"disabled":""}>Kartı aç</button>${G.sel!==null&&G.ch==null&&ops.length?`<div class="row eq" style="margin-top:8px"><button data-a="chal">İtiraz var!</button></div>`:""}`}</div>`
   }else right=`<h2>Sence hangi yıl çıktı?</h2><div class="yr" id="yr">${G.guess}</div><input type="range" min="1955" max="2026" value="${G.guess}" id="rng" aria-label="Yıl"><div class="row eq"><button data-a="step" data-v="-1">1 yıl geri</button><button data-a="step" data-v="1">1 yıl ileri</button></div><div class="act"><button class="main" data-a="open" ${ready?"":"disabled"}>Cevabı göster</button></div>`;
   if(cz){const old=$(".tl"),sx=old&&old.dataset.t==G.turn?old.scrollLeft:null;
-   app.innerHTML=scoreH()+`<div class="game cz"><div class="stage"><div class="lft"><h2 style="color:${t.c}">Sıra: ${esc(t.n)}</h2><p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p>${ready&&G.sel===null?`<div class="myst" id="myst" aria-hidden="true">?</div>`:""}</div>
-    <div>${discH(ready,playing,t.c)}</div>
-    <div class="rgt">${G.picking||G.ch!=null?"":`<button id="skip" data-a="skip" ${ready&&(G.free||t.stars>0)?"":"disabled"}>Şarkıyı değiştir${G.free?"":" (1 ★)"}</button> `}<button data-a="quit">Menü</button></div></div><div>${right}</div></div>`;
+   app.innerHTML=scoreH()+`<div class="game cz"><div class="stage"><div class="lft"><h2 style="color:${t.c}">Sıra: ${esc(t.n)}</h2><p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p></div>${ready&&G.sel===null?`<div class="myst" id="myst" aria-hidden="true">?</div>`:""}
+    <div class="mid">${discH(ready,playing,t.c)}</div>
+    <div class="rgt">${G.picking||G.ch!=null?"":`<button id="skip" data-a="skip" ${ready&&(G.free||t.stars>0)?"":"disabled"}>Şarkıyı değiştir${G.free?"":" (1 ★)"}</button> `}<button data-a="quit">Menü</button></div></div><div class="body">${right}</div></div>`;
    const tl=$(".tl");tl.dataset.t=G.turn;tl.scrollLeft=sx??(tl.scrollWidth-tl.clientWidth)/2;return}
   app.innerHTML=scoreH()+`<div class="game"><div class="stage"><h2 style="color:${t.c}">Sıra: ${esc(t.n)}</h2>
    <button class="disc ${playing?"spin":""}" style="--c:${t.c}" data-a="play" aria-label="${playing?"Durdur":"Şarkıyı çal"}" ${ready?"":"disabled"}><i>${playing?ICO.pause:ICO.play}</i></button>
@@ -1032,12 +1092,12 @@ function open_(){const t=T(),s=G.cur.song;G.phase="reveal";
     G.res={ok:p>0,m:d===0?"Tam isabet! 5 puan.":`Tahmin: ${G.guess}, fark ${d} yıl. ${p?p+" puan.":"Puan yok."}`}}
   persist();draw();scrollTo(0,0)}
 function drawReveal(){const s=G.cur.song,r=G.cur.rec,cz=G.mode==="cizgi";
-  if(G.mode==="cal"){app.innerHTML=`<div class="stage" style="position:static;max-width:560px;margin:0 auto"><div class="big" style="background:${col(s.y)}"><b style="font-size:104px">${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
+  if(G.mode==="cal"){app.innerHTML=`<div class="stage cal2" style="position:static;max-width:560px;margin:0 auto"><div class="big" style="background:${col(s.y)}"><b style="font-size:104px">${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
    <button class="main" data-a="next">Sıradaki şarkı</button>${discH(true,!au.paused,col(s.y))}
    ${/^https:/.test(r.link||"")?`<p><a href="${esc(r.link)}" target="_blank" rel="noopener">Şarkının tamamı: ${esc(r.src)}</a></p>`:""}<button data-a="quit">Menü</button></div>`;return}
-  app.innerHTML=scoreH()+`<div style="max-width:560px;margin:0 auto"><div class="big" style="background:${col(s.y)}"><b>${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
+  app.innerHTML=scoreH()+`<div class="rv"><div class="big" style="background:${col(s.y)}"><b>${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
   <div class="res" role="status" style="background:${G.res.ok?"var(--ok)":"var(--no)"}">${esc(G.res.m)}</div>
-  <button class="${G.knew?"on":""}" style="width:100%" data-a="knew" aria-pressed="${G.knew}">${G.knew?"✓ ":""}Şarkıyı ve söyleyeni bildi (${cz?"+1 ★":"+1 puan"})</button>
+  <button class="${G.knew?"on":""}" style="width:100%" data-a="knew" aria-pressed="${G.knew}">${G.knew?`✓ ${esc(T().n)} ${cz?"+1 ★":"+1 puan"} aldı (geri al)`:`Adını ve söyleyeni bildi: ${cz?"+1 ★":"+1 puan"} ver`}</button>
   <p style="margin:14px 0;text-align:center">${/^https:/.test(r.link||"")?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Şarkının tamamı: ${esc(r.src)}</a>`:""}</p>
   <button class="main" data-a="next">Devam et</button></div>${cz?afterH(s):""}`;
   const n=$(".after .new");if(n){const p=n.parentElement;p.scrollLeft=n.offsetLeft-p.offsetLeft-p.clientWidth/2+n.offsetWidth/2}}
@@ -1049,7 +1109,7 @@ function next(){if(G.mode==="cal"){G.round++;newTurn();scrollTo(0,0);return}
   G.turn++;if(G.turn>=G.teams.length){G.turn=0;G.round++;
     if(G.mode==="cizgi"?G.teams.some(t=>t.cards.length>=G.goal):G.round>G.rounds){finish();return}}
   newTurn();scrollTo(0,0)}
-function finish(){stop();if(G.mode==="cal"){save("game",null);G=null;app.innerHTML=`<h1 style="margin-top:30px">Şarkılar bitti</h1><p>Seçtiğin bütün şarkılar çalındı.</p><button class="main" data-a="start">Baştan başla</button><p></p><button data-a="home" style="width:100%">Ana menü</button>`;return}
+function finish(){stop();app.className="";if(G.mode==="cal"){save("game",null);G=null;app.innerHTML=`<h1 style="margin-top:30px">Şarkılar bitti</h1><p>Seçtiğin bütün şarkılar çalındı.</p><button class="main" data-a="start">Baştan başla</button><p></p><button data-a="home" style="width:100%">Ana menü</button>`;return}
   const cz=G.mode==="cizgi",v=t=>cz?t.cards.length*10+t.stars:t.pts;
   const r=[...G.teams].sort((a,b)=>v(b)-v(a)),w=r.filter(t=>v(t)===v(r[0]));save("game",null);
   app.innerHTML=`<h1 style="margin-top:30px">${r.length===1?"Oyun bitti":w.length>1?"Berabere!":esc(w[0].n)+" kazandı!"}</h1><h3>Sonuç</h3>${r.map((t,i)=>`<div class="card" style="background:${t.c};margin-bottom:8px"><b>${1+r.findIndex(x=>v(x)===v(t))}.</b><span style="font-size:20px">${esc(t.n)}<small>${cz?`${t.cards.length} kart, ${t.stars} yıldız`:t.pts+" puan"}</small></span></div>`).join("")}
@@ -1057,7 +1117,7 @@ function finish(){stop();if(G.mode==="cal"){save("game",null);G=null;app.innerHT
 
 const A={
  mode:v=>{cfg.mode=v;home()},goal:v=>{cfg[cfg.mode==="cizgi"?"goal":"rounds"]=+v;home()},
- lev:v=>{v=+v;cfg.levels=cfg.levels.includes(v)?cfg.levels.filter(x=>x!==v):[...cfg.levels,v];home()},cat:v=>{cfg.cats=cfg.cats.includes(v)?cfg.cats.filter(x=>x!==v):[...cfg.cats,v];home()},catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:[...TR,...YB];home()},
+ stars:v=>{cfg.stars=+v;home()},lev:v=>{v=+v;cfg.levels=cfg.levels.includes(v)?cfg.levels.filter(x=>x!==v):[...cfg.levels,v];home()},cat:v=>{cfg.cats=cfg.cats.includes(v)?cfg.cats.filter(x=>x!==v):[...cfg.cats,v];home()},catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:[...TR,...YB];home()},
  era:v=>{v=+v;cfg.eras=cfg.eras.includes(v)?cfg.eras.filter(x=>x!==v):[...cfg.eras,v];home()},
  add:()=>{let k=cfg.teams.length+1;while(cfg.teams.includes("Takım "+k))k++;cfg.teams.push("Takım "+k);home()},del:v=>{cfg.teams.splice(+v,1);home()},
  start,rules,check,home:()=>{checking++;save("cfg",cfg);home()},
