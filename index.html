@@ -159,6 +159,31 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 #app.home>.full{grid-column:1/-1}#app.home h1{font-size:46px;margin:0}#app.home h3{margin:12px 0 6px}
 #app.home .sec button{min-height:44px;padding:7px 13px}#app.home .foot{margin-top:12px}
 }
+/* sonuç ve büyük düğmeler */
+html,body{transition:background-color .25s}
+html.good,html.good body{background:#0f6b45}html.bad,html.bad body{background:#7d2230}
+.conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8}.conf i{position:absolute;display:block}
+#app{position:relative}
+#app.wide .rv .big{grid-row:1/3}
+#app .res{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--ok);padding:10px 14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+#app .res b{font-size:40px;line-height:1.1;font-weight:900}#app .res span{font-size:18px}
+#app .res.no{background:var(--no);animation:shake .5s}
+@keyframes pop{from{transform:scale(.6)}}@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#app.wide .rv .go{min-height:88px;font-size:32px;font-weight:900}
+.after h3{color:var(--ink)!important}
+#app.wide .swap{background:var(--coral);border-color:var(--coral);color:var(--dark);font-size:22px;min-height:72px;padding:10px 20px;font-weight:800}
+#app.wide .swap:disabled{opacity:.5}
+@media(max-width:759px) and (orientation:portrait){
+#app.wide .rgt{flex-direction:column}#app.wide .swap{font-size:18px;min-height:58px;padding:8px 14px}
+#app.wide .rv .big{grid-row:auto}#app .res b{font-size:34px}#app.wide .rv .go{min-height:84px}
+}
+@media(max-width:759px) and (max-height:620px) and (orientation:portrait){
+#app.wide .swap{font-size:16px;min-height:46px}#app.wide .rv .res{padding:4px}#app .res b{font-size:25px}#app .res span{font-size:14px}#app.wide .rv .go{min-height:62px;font-size:26px}
+}
+@media(max-height:540px) and (orientation:landscape){
+#app.wide .swap{font-size:17px;min-height:50px;padding:6px 14px}#app.wide .rv .res{padding:4px}#app .res b{font-size:25px}#app .res span{font-size:14px}#app.wide .rv .go{min-height:66px;font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){#app .res,#app .res.no{animation:none}}
 </style>
 </head>
 <body>
@@ -166,7 +191,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.6";
+const VERSION="1.7";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -1015,7 +1040,7 @@ function note(t,free){const n=$("#note");if(n)n.textContent=t;if(free&&G){G.free
 const teamName=i=>L("Takım ","Team ")+i;
 const songsN=n=>L(`${n} şarkı`,`${n} ${n===1?"Lied":"Lieder"}`),cardsN=n=>L(`${n} kart`,`${n} ${n===1?"Karte":"Karten"}`);
 const bt=(on,a,v,txt)=>`<button class="${on?"on":""}" data-a="${a}" data-v="${v}" aria-pressed="${!!on}">${txt}</button>`;
-function home(){stop();app.className="home";document.documentElement.lang=cfg.lang;
+function home(){stop();document.documentElement.className="";app.className="home";document.documentElement.lang=cfg.lang;
   const saved=load("game",null),n=pool().length,few=n<cfg.teams.length*cfg.goal;
   app.innerHTML=`<div class="top"><h1>Zamane</h1><div class="lang" role="group" aria-label="${L("Dil","Sprache")}">${bt(cfg.lang==="tr","lang","tr","Türkçe")}${bt(cfg.lang==="de","lang","de","Deutsch")}</div></div>
   <p>${L("Şarkıyı dinle, yılını bul.","Lied anhören, Jahr einordnen.")}</p>
@@ -1056,12 +1081,10 @@ function rules(){app.className="";const li=a=>a.map(x=>`<li>${x}</li>`).join("")
  "Liegen die übrigen Teams 2 oder mehr Karten zurück, ist das Spiel sofort vorbei.",
  "Bei Gleichstand spielen diese Teams abwechselnd weiter. Wer nach gleich vielen Zügen vorne liegt, gewinnt."]))}</ul>
  <h3>${L("Yıldızlar","Sterne")}</h3><ul>${li(L([
- "Oyuna kaç yıldızla başlanacağını menüden seçersin. En fazla 5 yıldızın olabilir.",
- "Kart açılmadan önce hem şarkının adını hem de söyleyeni bilirsen 1 yıldız kazanırsın. Kart açılınca “Adını ve söyleyeni bildi” düğmesine dokun.",
+ "Oyuna kaç yıldızla başlanacağını menüden seçersin.",
  "1 yıldız vererek şarkıyı değiştirebilirsin.",
  "Başka bir takımın yeri yanlış seçtiğini düşünüyorsan 1 yıldız verip itiraz edebilirsin. Sen haklıysan kart senin olur."],[
- "Wie viele Sterne es zu Beginn gibt, stellst du im Menü ein. Mehr als 5 kann ein Team nicht haben.",
- "Nennst du vor dem Aufdecken Titel und Interpret richtig, bekommst du 1 Stern. Tippe dafür nach dem Aufdecken auf „Titel und Interpret gewusst“.",
+ "Wie viele Sterne es zu Beginn gibt, stellst du im Menü ein.",
  "Für 1 Stern kannst du das Lied tauschen.",
  "Glaubst du, dass ein anderes Team falschliegt? Für 1 Stern kannst du Einspruch erheben. Hast du recht, gehört die Karte dir."]))}</ul>
  ${backBtn()}`;scrollTo(0,0)}
@@ -1081,7 +1104,7 @@ function start(){save("cfg",cfg);
   G={mode:"cizgi",goal:cfg.goal,used:[],turn:0,round:1,opened:0,tie:null,flip:cfg.flip&&cfg.teams.length>1,cur:null,teams:cfg.teams.map((n,i)=>({n:n.trim()||teamName(i+1),c:TCOL[i],cards:[],stars:cfg.stars})),phase:"place"};
   G.teams.forEach(t=>t.cards.push(takeSong()));
   preload();newTurn()}
-async function newTurn(){stop();Object.assign(G,{cur:null,phase:"place",sel:null,ch:null,chSel:null,picking:false,free:false,knew:false,res:null});draw();
+async function newTurn(){stop();Object.assign(G,{cur:null,phase:"place",sel:null,ch:null,chSel:null,picking:false,free:false,res:null});draw();
   const g=G;try{const c=await(nextP||fetchNext());if(G!==g)return;
     if(!c){finish();return}
     G.cur=c;au.src=c.rec.url;au.load();persist();preload();draw()
@@ -1096,7 +1119,7 @@ const discH=(ready,playing,c)=>`<button class="disc ${playing?"spin":""}" style=
 function lastMsg(){const M=Math.max(...G.teams.map(t=>t.cards.length));
   if(G.tie)return`<span class="last">${L("Eşitlik! Biri hata yapana kadar devam","Gleichstand! Weiter, bis jemand danebenliegt")}</span>`;
   if(M>=G.goal&&T().cards.length===M-1)return`<span class="last">${L("Son şans! Doğru koyarsan eşitlenir","Letzte Chance! Richtig gelegt heißt Gleichstand")}</span>`;return""}
-function draw(){const t=T();app.classList.toggle("wide",!G.err);app.classList.toggle("flip",!!(!G.err&&G.flip&&G.turn%2));app.classList.remove("home");
+function draw(){const t=T();app.classList.toggle("wide",!G.err);app.classList.toggle("flip",!!(!G.err&&G.flip&&G.turn%2));app.classList.remove("home");document.documentElement.className="";
   if(G.phase==="reveal"){drawReveal();return}
   if(G.err){app.innerHTML=scoreH()+`<h2 style="margin-top:20px">${L("Şarkı yüklenemedi","Lied konnte nicht geladen werden")}</h2><p>${L("İnternet bağlantını kontrol et, sonra tekrar dene.","Prüfe deine Internetverbindung und versuch es noch einmal.")}</p><button class="main" data-a="retry">${L("Tekrar dene","Noch einmal versuchen")}</button><p></p><button data-a="quit">${L("Ana menü","Hauptmenü")}</button>`;return}
   const ready=!!G.cur,playing=!au.paused,ch=G.ch!=null;
@@ -1106,7 +1129,7 @@ function draw(){const t=T();app.classList.toggle("wide",!G.err);app.classList.to
   const old=$(".tl"),sx=old&&old.dataset.t==G.turn?old.scrollLeft:null;
   app.innerHTML=scoreH()+`<div class="game cz"><div class="stage"><div class="lft"><h2 style="color:${t.c}">${L("Sıra: ","Dran: ")}${esc(t.n)}</h2><p id="note" class="small" role="status">${ready?L("Dinlemek için plağa dokun.","Tippe auf die Platte."):L("Şarkı hazırlanıyor…","Lied wird geladen …")}</p><span class="cnt">${L("Açılan kart: ","Aufgedeckt: ")}${G.opened||0}</span></div>${ready&&G.sel===null?`<div class="myst" id="myst" aria-hidden="true">?</div>`:""}
     <div class="mid">${discH(ready,playing,t.c)}</div>
-    <div class="rgt">${G.picking||ch?"":`<button id="skip" data-a="skip" ${ready&&(G.free||t.stars>0)?"":"disabled"}>${swapLbl()}${G.free?"":" (1 ★)"}</button> `}<button data-a="quit">${L("Menü","Menü")}</button></div></div>
+    <div class="rgt">${G.picking||ch?"":`<button id="skip" class="swap" data-a="skip" ${ready&&(G.free||t.stars>0)?"":"disabled"}>${swapLbl()}${G.free?"":" (1 ★)"}</button> `}<button data-a="quit">${L("Menü","Menü")}</button></div></div>
     <div class="body"><div class="panel" style="--tc:${ch?G.teams[G.ch].c:t.c}"><h2>${ch?L(`${esc(G.teams[G.ch].n)}, sence nereye gelmeli?`,`${esc(G.teams[G.ch].n)}, wohin gehört sie?`):lastMsg()||L("Bu şarkı nereye gelir?","Wohin gehört dieses Lied?")}</h2><div class="tl">${sl(0)}${t.cards.map((c,i)=>cardH(c)+sl(i+1)).join("")}</div><div class="ends"><span>← ${L("Daha eski","Älter")}</span><span>${L("Daha yeni","Neuer")} →</span></div></div>
     <div class="act">${G.picking?`<p><b>${L("Kim itiraz ediyor?","Wer erhebt Einspruch?")}</b> (1 ★)</p><div class="row">${ops.map(([x,i])=>`<button data-a="who" data-v="${i}">${esc(x.n)}</button>`).join("")}<button data-a="nochal">${L("Vazgeç","Abbrechen")}</button></div>`:
       `<button class="main" data-a="open" ${G.sel===null||(ch&&G.chSel===null)?"disabled":""}>${L("Kartı aç","Aufdecken")}</button>${G.sel!==null&&!ch&&ops.length?`<div class="row eq"><button data-a="chal">${L("İtiraz var!","Einspruch!")}</button></div>`:""}`}</div></div></div>`;
@@ -1117,18 +1140,22 @@ function open_(){const t=T(),s=G.cur.song;stop();G.phase="reveal";G.opened=(G.op
   if(fits(t.cards,G.sel,s.y)){t.cards.splice(G.sel,0,s);G.res={k:"ok",to:G.turn}}
   else if(G.ch!=null&&fits(t.cards,G.chSel,s.y)){const o=G.teams[G.ch];let i=o.cards.findIndex(c=>c.y>s.y);if(i<0)i=o.cards.length;o.cards.splice(i,0,s);G.res={k:"chal",to:G.ch}}
   else G.res={k:"no"};
-  persist();draw();scrollTo(0,0)}
-function drawReveal(){const s=G.cur.song,r=G.cur.rec,k=G.res.k,o=G.teams[G.res.to??G.turn],n=esc(o.n);
-  const m=k==="ok"?L(`Doğru yer! Kartı alan: ${n}`,`Richtig! Karte geht an: ${n}`):k==="chal"?L(`İtiraz haklı! Kartı alan: ${n}`,`Einspruch stimmt! Karte geht an: ${n}`):L("Yanlış yer. Bu kart kimsenin olmadı.","Falsche Stelle. Die Karte bekommt niemand.");
+  persist();draw();if(G.res.k!=="no")confetti();scrollTo(0,0)}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=document.createElement("div");c.className="conf";c.setAttribute("aria-hidden","true");const cols=[...TCOL,"#ff6f4e","#fff8e8"];
+  for(let i=0;i<110;i++){const p=document.createElement("i"),side=i%2,a=(side?200:-20)+(Math.random()*70+20)*(side?1:-1),v=45+Math.random()*75,rad=a*Math.PI/180;
+    p.style.cssText=`left:${side?100:0}%;top:62%;background:${cols[i%cols.length]};width:${8+Math.random()*9}px;height:${10+Math.random()*12}px;border-radius:${i%3?2:50}${i%3?"px":"%"}`;c.append(p);
+    const x=Math.cos(rad)*v*.8,y=Math.sin(rad)*v*.75,rot=Math.random()*1400-700;
+    p.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${x}vw,${y}vh) rotate(${rot/2}deg)`,opacity:1,offset:.35,easing:"ease-in"},{transform:`translate(${x*1.25}vw,60vh) rotate(${rot}deg)`,opacity:.9}],{duration:1900+Math.random()*1100,easing:"cubic-bezier(.1,.8,.3,1)",fill:"forwards"})}
+  app.append(c);setTimeout(()=>c.remove(),3200)}
+function drawReveal(){const s=G.cur.song,k=G.res.k,o=G.teams[G.res.to??G.turn],n=esc(o.n);
+  const ok=k!=="no",m=k==="ok"?L("Doğru!","Richtig!"):k==="chal"?L("İtiraz haklı!","Einspruch stimmt!"):L("Yanlış!","Falsch!"),d=ok?L(`Kartı alan: ${n}`,`Karte geht an: ${n}`):L("Bu kart kimsenin olmadı.","Die Karte bekommt niemand.");
+  document.documentElement.className=ok?"good":"bad";
   app.innerHTML=scoreH()+`<div class="rv"><div class="big" style="background:${col(s.y)}"><b>${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
-  <div class="res" role="status" style="background:${k==="no"?"var(--no)":"var(--ok)"}">${m}</div>
-  <button class="${G.knew?"on":""}" style="width:100%" data-a="knew" aria-pressed="${G.knew}">${G.knew?`✓ ${esc(T().n)}: +1 ★ ${L("(geri al)","(rückgängig)")}`:L("Adını ve söyleyeni bildi: +1 ★ ver","Titel und Interpret gewusst: +1 ★")}</button>
-  <p style="margin:14px 0;text-align:center">${/^https:/.test(r.link||"")?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${L("Şarkının tamamı: ","Ganzes Lied: ")}${esc(r.src)}</a>`:""}</p>
-  <button class="main" data-a="next">${L("Devam et","Weiter")}</button></div>
+  <div class="res ${ok?"":"no"}" role="status"><b>${ok?"✓":"✗"} ${m}</b><span>${d}</span></div>
+  <button class="main go" data-a="next">${L("Devam et","Weiter")}</button></div>
   <div class="after"><h3 style="text-align:center;color:${o.c}">${n}: ${cardsN(o.cards.length)}</h3><div class="tl">${o.cards.map(c=>cardH(c,c.id===s.id)).join("")}</div></div>`;
   showNow();center($(".after .new"))}
-function knew(){const t=T();if(!G.knew){G.gave=t.stars<5;if(G.gave)t.stars++}else if(G.gave)t.stars--;
-  G.knew=!G.knew;persist();draw()}
 /* Oyun ne zaman biter?
    Hedefe ulaşan tek lider varsa ve bu turda sırası gelecek hiç kimse ona yetişemiyorsa hemen biter.
    Tur sonunda liderler eşitse sadece onlar, biri öne geçene kadar tam turlarla devam eder. */
@@ -1142,7 +1169,7 @@ function next(){const act=G.tie||G.teams.map((t,i)=>i),rem=act.filter(i=>i>G.tur
   if(d.tie&&d.tie.length>1)G.tie=d.tie;
   if(rem.length)G.turn=rem[0];else{G.turn=G.tie?G.tie[0]:0;G.round++}
   newTurn();scrollTo(0,0)}
-function finish(){stop();app.className="";const v=t=>t.cards.length;
+function finish(){stop();document.documentElement.className="";app.className="";const v=t=>t.cards.length;
   const r=[...G.teams].sort((a,b)=>v(b)-v(a)),w=r.filter(t=>v(t)===v(r[0]));save("game",null);
   app.innerHTML=`<h1 style="margin-top:30px">${r.length===1?L("Oyun bitti","Spiel vorbei"):w.length>1?L("Berabere!","Unentschieden!"):L(`${esc(w[0].n)} kazandı!`,`${esc(w[0].n)} gewinnt!`)}</h1><h3>${L("Sonuç","Ergebnis")}</h3>${r.map(t=>`<div class="card" style="background:${t.c};margin-bottom:8px"><b>${1+r.findIndex(x=>v(x)===v(t))}.</b><span style="font-size:20px">${esc(t.n)}<small>${cardsN(v(t))}, ${L(`${t.stars} yıldız`,`${t.stars} ${t.stars===1?"Stern":"Sterne"}`)}</small></span></div>`).join("")}
   <p></p><button class="main" data-a="start">${L("Bir daha oyna","Noch einmal spielen")}</button><p></p><button data-a="home" style="width:100%">${L("Ana menü","Hauptmenü")}</button>`;G=null;scrollTo(0,0)}
@@ -1160,7 +1187,7 @@ const A={
  skip:()=>{if(!G.free){if(T().stars<1)return;T().stars--}newTurn()},
  slot:v=>{if(G.picking)return;v=+v;if(G.ch!=null){if(v!==G.sel)G.chSel=v}else G.sel=v;draw()},
  chal:()=>{G.picking=true;draw()},nochal:()=>{G.picking=false;draw()},who:v=>{G.ch=+v;G.chSel=null;G.picking=false;draw()},
- open:open_,knew,next};
+ open:open_,next};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 app.addEventListener("pointerdown",e=>{const m=e.target.closest("#myst");if(!m||!G)return;e.preventDefault();
   let over=null;const mv=v=>{m.classList.add("drag");const fl=app.classList.contains("flip"),ar=app.getBoundingClientRect(),dir=fl?-1:1;m.style.left=(fl?ar.right-v.clientX:v.clientX)+"px";m.style.top=(fl?ar.bottom-v.clientY:v.clientY)+"px";
