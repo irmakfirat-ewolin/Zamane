@@ -49,7 +49,7 @@ input[type=text]{font:inherit;font-weight:700;width:100%;min-width:0;padding:11p
 .bar div{height:100%;width:0;background:var(--sun)}
 .tl{display:flex;flex-direction:column;gap:6px}
 .card{display:flex;align-items:center;gap:12px;border-radius:14px;padding:9px 14px;color:#0a2c2f;font-weight:700}
-.card b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.tl .card b{font-size:42px;line-height:1}.card b{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
 .card span{font-size:15px;line-height:1.2;min-width:0;overflow-wrap:anywhere}.card small{display:block;font-weight:500;font-size:14px}
 .slot{border-style:dashed;background:transparent;color:var(--soft);width:100%;min-height:46px;padding:6px}
 .slot.sel{background:var(--ink);color:var(--dark);border:2px solid var(--ink)}
@@ -64,6 +64,35 @@ a{color:var(--sun)}
 ol,ul{padding-left:22px}li{margin-bottom:8px}
 @media(min-width:760px){.game{grid-template-columns:320px 1fr;gap:32px}.stage{position:sticky;top:12px;align-self:start}.disc{width:260px}h1{font-size:76px}}
 @media(prefers-reduced-motion:reduce){.spin,.spin i{animation:none}}
+.w,.myst,.ends,.after{display:none}
+.act .row{margin-top:8px}
+.new{outline:5px solid var(--ok);outline-offset:-1px}
+@media(min-width:760px){
+#app.wide{max-width:1500px}
+#app.wide .game.cz{display:block}
+.cz .stage{position:static;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center}
+.cz .stage h2{font-size:34px;margin-bottom:6px}
+.cz .lft{text-align:left}.cz .rgt{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.cz .disc{width:min(24vh,230px);min-width:150px;margin:6px auto 14px}
+.myst{display:inline-grid;place-items:center;width:92px;height:112px;margin-top:8px;border-radius:14px;background:var(--ink);color:var(--dark);font-size:52px;font-weight:900;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.myst.drag{position:fixed;z-index:9;margin:0;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg)}
+.panel{border:3px solid var(--tc);border-radius:22px;padding:14px 16px;margin-top:14px;background:var(--dark)}
+.panel h2{text-align:center}
+.panel .tl,.after .tl{flex-direction:row;align-items:stretch;overflow-x:auto;padding:6px 4px;min-height:172px}
+.tl::before,.tl::after{content:"";margin:auto}
+.panel .card,.after .card{container-type:inline-size;flex:0 1 180px;min-width:116px;flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 4px}
+.panel .card b,.after .card b{font-size:39cqw;line-height:1;letter-spacing:-1px}
+.panel .card span,.after .card span{font-size:14px}
+.panel .card small,.after .card small{font-size:13px}
+.panel .slot{flex:0 0 44px;width:44px;padding:0;font-size:30px;color:var(--ink)}
+.panel .slot .n{display:none}.panel .slot .w{display:block}
+.panel .slot.sel,.panel .slot.ch{color:var(--dark);flex-basis:92px;width:92px;font-size:52px;font-weight:900}
+.panel .slot.over{background:var(--sun);color:var(--dark);border-color:var(--sun)}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
+.cz .act{display:flex;gap:10px;background:none;position:static;padding-bottom:0}
+.cz .act .main{flex:2}.cz .act .row{flex:1;margin:0!important}.cz .act .row button{min-height:58px}
+.after{display:block;margin-top:22px}
+}
 </style>
 </head>
 <body>
@@ -71,7 +100,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.3";
+const VERSION="1.4";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -855,8 +884,8 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem("zamane_"+k));ret
 const save=(k,v)=>{try{localStorage.setItem("zamane_"+k,JSON.stringify(v))}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let cfg=Object.assign({mode:"cal",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB],levels:[1,2,3,4,5]},load("cfg",{}));
-if(!cfg.v13){cfg.mode="cal";cfg.v13=1}
+let cfg=Object.assign({mode:"cizgi",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB],levels:[1,2,3,4,5]},load("cfg",{}));
+if(!cfg.v14){cfg.mode="cizgi";cfg.v14=1}
 let missing=load("missing",[]),played=load("played",[]);
 let G=null;
 
@@ -915,13 +944,13 @@ const ICO={play:'<svg viewBox="0 0 24 24"><path d="M7 3.5v17l14-8.5z"/></svg>',p
 function note(t,free){const n=$("#note");if(n)n.textContent=t;if(free&&G){G.free=true;const b=$("#skip");if(b){b.disabled=false;b.textContent="Şarkıyı değiştir"}}}
 
 /* ---------- ana menü ---------- */
-function home(){stop();const saved=load("game",null),n=pool().length,cal=cfg.mode==="cal",few=n<(cal?1:cfg.teams.length*6);
+function home(){stop();app.classList.remove("wide");const saved=load("game",null),n=pool().length,cal=cfg.mode==="cal",few=n<(cal?1:cfg.teams.length*6);
   app.innerHTML=`<h1>Zamane</h1><p>Şarkıyı dinle, yılını bul.</p>
   ${saved?`<button class="main" data-a="resume" style="margin-top:8px">Oyuna devam et</button>`:""}
   <h3>Oyun türü</h3><div class="row">
-   <button class="modebtn ${cal?"on":""}" data-a="mode" data-v="cal"><b>Sadece çal</b><span>Uygulama şarkıyı çalar, sen kendi kartlarınla oynarsın. Çözüme basınca yıl görünür.</span></button>
-   <button class="modebtn ${cfg.mode==="cizgi"?"on":""}" data-a="mode" data-v="cizgi"><b>Zaman çizgisi</b><span>Şarkıyı kendi kartlarının arasında doğru yere koy.</span></button>
-   <button class="modebtn ${cfg.mode==="yil"?"on":""}" data-a="mode" data-v="yil"><b>Yıl avı</b><span>Yılı tahmin et. Ne kadar yakınsan o kadar çok puan.</span></button></div>
+   <button class="modebtn ${cfg.mode==="cizgi"?"on":""}" data-a="mode" data-v="cizgi"><b>Zaman çizgisi</b><span>Her grubun kendi yıl kartları var. Şarkıyı doğru yere koyan kartı kazanır.</span></button>
+   <button class="modebtn ${cfg.mode==="yil"?"on":""}" data-a="mode" data-v="yil"><b>Yıl avı</b><span>Yılı tahmin et. Ne kadar yakınsan o kadar çok puan.</span></button>
+   <button class="modebtn ${cal?"on":""}" data-a="mode" data-v="cal"><b>Sadece çal</b><span>Uygulama şarkıyı çalar, sen kendi kartlarınla oynarsın. Çözüme basınca yıl görünür.</span></button></div>
   ${cal?"":`<h3>Takımlar veya oyuncular</h3><div id="teams">${cfg.teams.map((t,i)=>`<div class="team"><span class="dot" style="background:${TCOL[i]}"></span><input type="text" maxlength="14" value="${esc(t)}" data-i="${i}" aria-label="${i+1}. takımın adı">${cfg.teams.length>1?`<button data-a="del" data-v="${i}" aria-label="Takımı sil">Sil</button>`:""}</div>`).join("")}</div>
   ${cfg.teams.length<6?`<button data-a="add">Takım ekle</button>`:""}
   <h3>${cfg.mode==="cizgi"?"Kaç kart toplayan kazanır?":"Herkes kaç şarkı dinlesin?"}</h3>
@@ -937,7 +966,7 @@ function home(){stop();const saved=load("game",null),n=pool().length,cal=cfg.mod
   <p class="small" style="margin-top:14px">Şarkı önizlemeleri: Deezer ve Apple Music<br>Sürüm ${VERSION}</p></div>`}
 function rules(){app.innerHTML=`<h2>Nasıl oynanır?</h2>
  <h3>Sadece çal</h3><p>Kendi kartlarınla oynarken kullan. Uygulama şarkıyı çalar. Herkes kararını verince “Çözümü göster”e dokun: yıl, şarkının adı ve söyleyen görünür. Sonra “Sıradaki şarkı” ile devam et.</p>
- <h3>Zaman çizgisi</h3><ol><li>Her takım bir kartla başlar. Kartta bir şarkının çıkış yılı yazar.</li><li>Sıra sendeyse plağa dokun ve şarkıyı dinle.</li><li>Şarkının, kartlarının neresine geleceğini seç: daha eski mi, daha yeni mi, yoksa ikisinin arasında mı?</li><li>Kartı aç. Yer doğruysa kart senin olur, yanlışsa gider.</li><li>Hedef sayıya ulaşan olunca tur tamamlanır. En çok kartı olan kazanır.</li></ol>
+ <h3>Zaman çizgisi</h3><ol><li>Her takım bir kartla başlar. Kartta bir şarkının çıkış yılı yazar.</li><li>Sıra sendeyse plağa dokun ve şarkıyı dinle.</li><li>Tablette “?” kartını sürükle ya da istediğin yere dokun. Şarkının, kartlarının neresine geleceğini seç: daha eski mi, daha yeni mi, yoksa ikisinin arasında mı?</li><li>Kartı aç. Yer doğruysa kart senin olur, yanlışsa gider.</li><li>Hedef sayıya ulaşan olunca tur tamamlanır. En çok kartı olan kazanır.</li></ol>
  <h3>Yıldızlar</h3><ul><li>Herkes 2 yıldızla başlar. En fazla 5 yıldızın olabilir.</li><li>Kart açılmadan önce hem şarkının adını hem de söyleyeni bilirsen 1 yıldız kazanırsın.</li><li>1 yıldız vererek şarkıyı değiştirebilirsin.</li><li>Başka bir takımın yeri yanlış seçtiğini düşünüyorsan 1 yıldız verip itiraz edebilirsin. Sen haklıysan kart senin olur.</li></ul>
  <h3>Yıl avı</h3><p>Tam yılı bilirsen 5 puan alırsın. 1 yıl farkta 4, 3 yıla kadar farkta 3, 5 yıla kadar farkta 2, 10 yıla kadar farkta 1 puan var. Şarkıyı ve söyleyeni bilene 1 puan daha verilir.</p>
  <button class="main" data-a="home">Ana menüye dön</button>`;scrollTo(0,0)}
@@ -964,10 +993,10 @@ async function newTurn(){stop();Object.assign(G,{cur:null,phase:"place",sel:null
   }catch(e){if(G!==g)return;nextP=null;G.err=true;draw();G.err=false}}
 const T=()=>G.teams[G.turn];
 const fits=(cards,i,y)=>(i===0||cards[i-1].y<=y)&&(i===cards.length||y<=cards[i].y);
-const cardH=s=>`<div class="card" style="background:${col(s.y)}"><b>${s.y}</b><span>${esc(s.t)}<small>${esc(s.a)}</small></span></div>`;
+const cardH=(s,n)=>`<div class="card ${n?"new":""}" style="background:${col(s.y)}"><b>${s.y}</b><span>${esc(s.t)}<small>${esc(s.a)}</small></span></div>`;
 function scoreH(){return`<div class="score">${G.teams.map((t,i)=>`<div class="chip" style="${i===G.turn?"border-color:"+t.c:""}"><span style="color:${t.c}">${esc(t.n)}</span> ${G.mode==="cizgi"?`${t.cards.length} kart, ${t.stars} ★`:`${t.pts} puan`}</div>`).join("")}</div>`}
 const discH=(ready,playing,c)=>`<button class="disc ${playing?"spin":""}" style="--c:${c}" data-a="play" aria-label="${playing?"Durdur":"Şarkıyı çal"}" ${ready?"":"disabled"}><i>${playing?ICO.pause:ICO.play}</i></button><div class="bar"><div></div></div>`;
-function draw(){const t=T(),cz=G.mode==="cizgi";
+function draw(){const t=T(),cz=G.mode==="cizgi";app.classList.toggle("wide",cz);
   if(G.phase==="reveal"){drawReveal();return}
   if(G.err){app.innerHTML=scoreH()+`<h2 style="margin-top:20px">Şarkı yüklenemedi</h2><p>İnternet bağlantını kontrol et, sonra tekrar dene.</p><button class="main" data-a="retry">Tekrar dene</button><p></p><button data-a="quit">Ana menü</button>`;return}
   const ready=!!G.cur,playing=!au.paused;
@@ -975,13 +1004,18 @@ function draw(){const t=T(),cz=G.mode==="cizgi";
    <p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p>
    <button class="main" data-a="open" ${ready?"":"disabled"}>Çözümü göster</button><div class="row eq" style="margin-top:10px"><button id="skip" data-a="skip" ${ready?"":"disabled"}>Şarkıyı değiştir</button><button data-a="quit">Menü</button></div></div>`;return}
   let right;
-  if(cz){const sl=i=>{const txt=G.sel===i?"Seçilen yer":G.chSel===i?"İtiraz edenin yeri":i===0?"Daha eski":i===t.cards.length?"Daha yeni":"Araya koy";
-      return`<button class="slot ${G.sel===i?"sel":""} ${G.chSel===i?"ch":""}" data-a="slot" data-v="${i}" ${ready?"":"disabled"}>${txt}</button>`};
-    right=`<h2>${G.ch!==null&&G.ch!==undefined?`${esc(G.teams[G.ch].n)}, sence nereye gelmeli?`:"Bu şarkı nereye gelir?"}</h2><div class="tl">${sl(0)}${t.cards.map((c,i)=>cardH(c)+sl(i+1)).join("")}</div>`;
+  if(cz){const sl=i=>{const mark=G.sel===i?"?":G.chSel===i?"!":"+",txt=G.sel===i?"Seçilen yer":G.chSel===i?"İtiraz edenin yeri":i===0?"Daha eski":i===t.cards.length?"Daha yeni":"Araya koy";
+      return`<button class="slot ${G.sel===i?"sel":""} ${G.chSel===i?"ch":""}" data-a="slot" data-v="${i}" aria-label="${txt}" ${ready?"":"disabled"}><span class="n">${txt}</span><span class="w">${mark}</span></button>`};
+    right=`<div class="panel" style="--tc:${G.ch!=null?G.teams[G.ch].c:t.c}"><h2>${G.ch!==null&&G.ch!==undefined?`${esc(G.teams[G.ch].n)}, sence nereye gelmeli?`:"Bu şarkı nereye gelir?"}</h2><div class="tl">${sl(0)}${t.cards.map((c,i)=>cardH(c)+sl(i+1)).join("")}</div><div class="ends"><span>← Daha eski</span><span>Daha yeni →</span></div></div>`;
     const ops=G.teams.map((x,i)=>[x,i]).filter(([x,i])=>i!==G.turn&&x.stars>0);
     right+=`<div class="act">${G.picking?`<p><b>Kim itiraz ediyor?</b> (1 ★)</p><div class="row">${ops.map(([x,i])=>`<button data-a="who" data-v="${i}">${esc(x.n)}</button>`).join("")}<button data-a="nochal">Vazgeç</button></div>`:
       `<button class="main" data-a="open" ${G.sel===null||(G.ch!=null&&G.chSel===null)?"disabled":""}>Kartı aç</button>${G.sel!==null&&G.ch==null&&ops.length?`<div class="row eq" style="margin-top:8px"><button data-a="chal">İtiraz var!</button></div>`:""}`}</div>`
   }else right=`<h2>Sence hangi yıl çıktı?</h2><div class="yr" id="yr">${G.guess}</div><input type="range" min="1955" max="2026" value="${G.guess}" id="rng" aria-label="Yıl"><div class="row eq"><button data-a="step" data-v="-1">1 yıl geri</button><button data-a="step" data-v="1">1 yıl ileri</button></div><div class="act"><button class="main" data-a="open" ${ready?"":"disabled"}>Cevabı göster</button></div>`;
+  if(cz){const old=$(".tl"),sx=old&&old.dataset.t==G.turn?old.scrollLeft:null;
+   app.innerHTML=scoreH()+`<div class="game cz"><div class="stage"><div class="lft"><h2 style="color:${t.c}">Sıra: ${esc(t.n)}</h2><p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p>${ready&&G.sel===null?`<div class="myst" id="myst" aria-hidden="true">?</div>`:""}</div>
+    <div>${discH(ready,playing,t.c)}</div>
+    <div class="rgt">${G.picking||G.ch!=null?"":`<button id="skip" data-a="skip" ${ready&&(G.free||t.stars>0)?"":"disabled"}>Şarkıyı değiştir${G.free?"":" (1 ★)"}</button> `}<button data-a="quit">Menü</button></div></div><div>${right}</div></div>`;
+   const tl=$(".tl");tl.dataset.t=G.turn;tl.scrollLeft=sx??(tl.scrollWidth-tl.clientWidth)/2;return}
   app.innerHTML=scoreH()+`<div class="game"><div class="stage"><h2 style="color:${t.c}">Sıra: ${esc(t.n)}</h2>
    <button class="disc ${playing?"spin":""}" style="--c:${t.c}" data-a="play" aria-label="${playing?"Durdur":"Şarkıyı çal"}" ${ready?"":"disabled"}><i>${playing?ICO.pause:ICO.play}</i></button>
    <div class="bar"><div></div></div><p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p>
@@ -991,8 +1025,8 @@ function open_(){const t=T(),s=G.cur.song;G.phase="reveal";
   if(G.mode==="cal"){persist();draw();scrollTo(0,0);return}
   if(G.mode==="cizgi"){const ok=fits(t.cards,G.sel,s.y);
     if(G.ch!=null)G.teams[G.ch].stars--;
-    if(ok){t.cards.splice(G.sel,0,s);G.res={ok:true,m:`Doğru yer! Kartı alan: ${t.n}`}}
-    else if(G.ch!=null&&fits(t.cards,G.chSel,s.y)){const o=G.teams[G.ch];let i=o.cards.findIndex(c=>c.y>s.y);if(i<0)i=o.cards.length;o.cards.splice(i,0,s);G.res={ok:true,m:`İtiraz haklı! Kartı alan: ${o.n}`}}
+    if(ok){t.cards.splice(G.sel,0,s);G.res={ok:true,to:G.turn,m:`Doğru yer! Kartı alan: ${t.n}`}}
+    else if(G.ch!=null&&fits(t.cards,G.chSel,s.y)){const o=G.teams[G.ch];let i=o.cards.findIndex(c=>c.y>s.y);if(i<0)i=o.cards.length;o.cards.splice(i,0,s);G.res={ok:true,to:G.ch,m:`İtiraz haklı! Kartı alan: ${o.n}`}}
     else G.res={ok:false,m:"Yanlış yer. Bu kart kimsenin olmadı."}
   }else{const d=Math.abs(G.guess-s.y),p=d===0?5:d<=1?4:d<=3?3:d<=5?2:d<=10?1:0;t.pts+=p;
     G.res={ok:p>0,m:d===0?"Tam isabet! 5 puan.":`Tahmin: ${G.guess}, fark ${d} yıl. ${p?p+" puan.":"Puan yok."}`}}
@@ -1005,7 +1039,9 @@ function drawReveal(){const s=G.cur.song,r=G.cur.rec,cz=G.mode==="cizgi";
   <div class="res" role="status" style="background:${G.res.ok?"var(--ok)":"var(--no)"}">${esc(G.res.m)}</div>
   <button class="${G.knew?"on":""}" style="width:100%" data-a="knew" aria-pressed="${G.knew}">${G.knew?"✓ ":""}Şarkıyı ve söyleyeni bildi (${cz?"+1 ★":"+1 puan"})</button>
   <p style="margin:14px 0;text-align:center">${/^https:/.test(r.link||"")?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Şarkının tamamı: ${esc(r.src)}</a>`:""}</p>
-  <button class="main" data-a="next">Devam et</button></div>`}
+  <button class="main" data-a="next">Devam et</button></div>${cz?afterH(s):""}`;
+  const n=$(".after .new");if(n){const p=n.parentElement;p.scrollLeft=n.offsetLeft-p.offsetLeft-p.clientWidth/2+n.offsetWidth/2}}
+const afterH=s=>{const o=G.teams[G.res.to??G.turn];return`<div class="after"><h3 style="text-align:center;color:${o.c}">${esc(o.n)}: ${o.cards.length} kart</h3><div class="tl">${o.cards.map(c=>cardH(c,c.id===s.id)).join("")}</div></div>`}
 function knew(){const t=T();if(G.mode==="yil")t.pts+=G.knew?-1:1;
   else if(!G.knew){G.gave=t.stars<5;if(G.gave)t.stars++}else if(G.gave)t.stars--;
   G.knew=!G.knew;persist();draw()}
@@ -1033,6 +1069,16 @@ const A={
  step:v=>{G.guess=Math.min(2026,Math.max(1955,G.guess+ +v));$("#yr").textContent=G.guess;$("#rng").value=G.guess},
  open:open_,knew,next};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+app.addEventListener("pointerdown",e=>{const m=e.target.closest("#myst");if(!m||!G)return;e.preventDefault();
+  let over=null;const mv=v=>{m.classList.add("drag");m.style.left=v.clientX+"px";m.style.top=v.clientY+"px";
+    const el=document.elementFromPoint(v.clientX,v.clientY),row=el&&el.closest(".tl");let sl=null;
+    if(row){sl=[...row.querySelectorAll(".slot")].map(x=>{const b=x.getBoundingClientRect();return[Math.abs(b.left+b.width/2-v.clientX),x]}).sort((a,b)=>a[0]-b[0])[0][1];
+      const b=row.getBoundingClientRect();if(v.clientX<b.left+50)row.scrollLeft-=12;else if(v.clientX>b.right-50)row.scrollLeft+=12}
+    if(sl!==over){over&&over.classList.remove("over");sl&&sl.classList.add("over");over=sl}};
+  const end=ok=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",no);
+    if(!m.isConnected)return;m.classList.remove("drag");m.style.left=m.style.top="";if(over){over.classList.remove("over");if(ok)A.slot(over.dataset.v)}};
+  const up=()=>end(true),no=()=>end(false);
+  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",no)});
 app.addEventListener("input",e=>{if(e.target.id==="rng"){G.guess=+e.target.value;$("#yr").textContent=G.guess}else if(e.target.dataset.i){cfg.teams[+e.target.dataset.i]=e.target.value;save("cfg",cfg)}});
 home();
 </script>
