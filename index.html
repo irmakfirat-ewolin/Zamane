@@ -7,6 +7,8 @@
 <meta name="apple-mobile-web-app-title" content="Zamane">
 <meta name="theme-color" content="#0d3b3f">
 <title>Zamane</title>
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<link rel="icon" type="image/png" href="icon.png?v=2">
 <style>
 :root{--bg:#0d3b3f;--bg2:#125056;--line:#2a6b70;--ink:#fff8e8;--soft:#b9d6d2;--sun:#ffc93c;--dark:#0a2c2f;--coral:#ff6f4e;--ok:#3ecf8e;--no:#ff5d6c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,7 +71,7 @@ ol,ul{padding-left:22px}li{margin-bottom:8px}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.1";
+const VERSION="1.2";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -384,7 +386,460 @@ const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 2025|manifest|Amatör
 2025|Semicenk|Gözlerinden Gözlerine
 2026|manifest|Hileli`;
-const SONGS=RAW.split("\n").map(l=>{const[y,a,t]=l.split("|");return{y:+y,a,t,id:a+"|"+t}});
+// yabancı şarkılar; # ile başlayan satır türü belirtir
+const INTL=`#ypop
+1956|Elvis Presley|Hound Dog
+1957|Elvis Presley|Jailhouse Rock
+1960|Édith Piaf|Non, je ne regrette rien
+1961|Ben E. King|Stand by Me
+1964|Roy Orbison|Oh, Pretty Woman
+1967|Frankie Valli|Can't Take My Eyes Off You
+1967|Aretha Franklin|Respect
+1967|Louis Armstrong|What a Wonderful World
+1968|Adriano Celentano|Azzurro
+1968|Simon & Garfunkel|Mrs. Robinson
+1969|Frank Sinatra|My Way
+1970|Simon & Garfunkel|Bridge Over Troubled Water
+1970|Elton John|Your Song
+1971|John Lennon|Imagine
+1971|Bill Withers|Ain't No Sunshine
+1972|Bill Withers|Lean on Me
+1972|Elton John|Rocket Man
+1972|Stevie Wonder|Superstition
+1974|ABBA|Waterloo
+1975|ABBA|Mamma Mia
+1975|ABBA|SOS
+1976|ABBA|Dancing Queen
+1976|ABBA|Fernando
+1976|ABBA|Money, Money, Money
+1979|ABBA|Chiquitita
+1979|ABBA|Gimme! Gimme! Gimme!
+1979|Umberto Tozzi|Gloria
+1980|ABBA|The Winner Takes It All
+1981|Ricchi e Poveri|Sarà perché ti amo
+1981|Falco|Der Kommissar
+1981|Soft Cell|Tainted Love
+1981|Depeche Mode|Just Can't Get Enough
+1981|Phil Collins|In the Air Tonight
+1982|Al Bano|Felicità
+1982|Michael Jackson|Billie Jean
+1982|Michael Jackson|Beat It
+1982|Michael Jackson|Thriller
+1983|Toto Cutugno|L'italiano
+1983|Gazebo|I Like Chopin
+1983|Elton John|I'm Still Standing
+1983|Eurythmics|Sweet Dreams
+1983|Culture Club|Karma Chameleon
+1983|Nena|99 Luftballons
+1983|Cyndi Lauper|Girls Just Want to Have Fun
+1983|Cyndi Lauper|Time After Time
+1983|Lionel Richie|Hello
+1983|Lionel Richie|All Night Long
+1983|Madonna|Holiday
+1984|Madonna|Like a Virgin
+1984|Madonna|Material Girl
+1984|Prince|Purple Rain
+1984|Wham!|Last Christmas
+1984|Wham!|Wake Me Up Before You Go-Go
+1984|George Michael|Careless Whisper
+1984|Modern Talking|You're My Heart, You're My Soul
+1984|Alphaville|Big in Japan
+1984|Alphaville|Forever Young
+1984|Tina Turner|What's Love Got to Do with It
+1984|Stevie Wonder|I Just Called to Say I Love You
+1984|Opus|Live Is Life
+1985|Madonna|Into the Groove
+1985|a-ha|Take On Me
+1985|Falco|Rock Me Amadeus
+1985|Modern Talking|Cheri Cheri Lady
+1985|Sandra|Maria Magdalena
+1986|Modern Talking|Brother Louie
+1986|Madonna|La Isla Bonita
+1986|Madonna|Papa Don't Preach
+1986|Prince|Kiss
+1986|Desireless|Voyage voyage
+1987|Michael Jackson|Bad
+1987|Michael Jackson|Smooth Criminal
+1987|Michael Jackson|The Way You Make Me Feel
+1987|Whitney Houston|I Wanna Dance with Somebody
+1987|George Michael|Faith
+1987|Pet Shop Boys|It's a Sin
+1987|Rick Astley|Never Gonna Give You Up
+1987|Roxette|It Must Have Been Love
+1988|Roxette|The Look
+1988|Roxette|Listen to Your Heart
+1988|Bobby McFerrin|Don't Worry Be Happy
+1989|Madonna|Like a Prayer
+1989|Depeche Mode|Personal Jesus
+1989|Tina Turner|The Best
+1989|Phil Collins|Another Day in Paradise
+1990|Madonna|Vogue
+1990|Depeche Mode|Enjoy the Silence
+1990|Sinéad O'Connor|Nothing Compares 2 U
+1991|Michael Jackson|Black or White
+1991|Michael Jackson|Remember the Time
+1991|Roxette|Joyride
+1992|Whitney Houston|I Will Always Love You
+1992|Ace of Base|All That She Wants
+1992|Ace of Base|Happy Nation
+1993|Ace of Base|The Sign
+1993|Pet Shop Boys|Go West
+1994|Mariah Carey|All I Want for Christmas Is You
+1995|Michael Jackson|They Don't Care About Us
+1995|Michael Jackson|Earth Song
+1996|Spice Girls|Wannabe
+1996|Backstreet Boys|Quit Playing Games
+1997|Backstreet Boys|Everybody
+1997|Aqua|Barbie Girl
+1997|Céline Dion|My Heart Will Go On
+1997|Shania Twain|Man! I Feel Like a Woman!
+1997|Natalie Imbruglia|Torn
+1997|Robbie Williams|Angels
+1998|Cher|Believe
+1998|Madonna|Frozen
+1998|Britney Spears|...Baby One More Time
+1999|Backstreet Boys|I Want It That Way
+1999|Christina Aguilera|Genie in a Bottle
+2000|Britney Spears|Oops!... I Did It Again
+2000|Robbie Williams|Rock DJ
+2000|Nelly Furtado|I'm Like a Bird
+2001|Shakira|Whenever, Wherever
+2001|Kylie Minogue|Can't Get You Out of My Head
+2001|Enrique Iglesias|Hero
+2002|Avril Lavigne|Complicated
+2002|Norah Jones|Don't Know Why
+2002|t.A.T.u.|All the Things She Said
+2002|Robbie Williams|Feel
+2002|Justin Timberlake|Cry Me a River
+2002|Christina Aguilera|Beautiful
+2003|Britney Spears|Toxic
+2003|O-Zone|Dragostea Din Tei
+2003|Beyoncé|Crazy in Love
+2004|James Blunt|You're Beautiful
+2005|Madonna|Hung Up
+2006|Shakira|Hips Don't Lie
+2006|Justin Timberlake|SexyBack
+2006|Nelly Furtado|Say It Right
+2006|Nelly Furtado|Maneater
+2006|Amy Winehouse|Rehab
+2006|Amy Winehouse|Back to Black
+2007|Rihanna|Umbrella
+2007|Rihanna|Don't Stop the Music
+2008|Beyoncé|Halo
+2008|Beyoncé|Single Ladies
+2008|Katy Perry|Hot N Cold
+2008|Lady Gaga|Just Dance
+2008|Lady Gaga|Poker Face
+2008|Britney Spears|Womanizer
+2008|Taylor Swift|Love Story
+2009|Lady Gaga|Bad Romance
+2009|Miley Cyrus|Party in the U.S.A.
+2009|Stromae|Alors on danse
+2010|ZAZ|Je veux
+2010|Shakira|Waka Waka
+2010|Katy Perry|Firework
+2010|Rihanna|Only Girl
+2010|Bruno Mars|Just the Way You Are
+2010|Bruno Mars|Grenade
+2010|Adele|Rolling in the Deep
+2010|Justin Bieber|Baby
+2011|Adele|Someone Like You
+2011|Adele|Set Fire to the Rain
+2011|Rihanna|We Found Love
+2011|Gotye|Somebody That I Used to Know
+2011|Carly Rae Jepsen|Call Me Maybe
+2012|PSY|Gangnam Style
+2012|Adele|Skyfall
+2012|Rihanna|Diamonds
+2012|Bruno Mars|Locked Out of Heaven
+2013|Pharrell Williams|Happy
+2013|Lorde|Royals
+2013|John Legend|All of Me
+2013|Miley Cyrus|Wrecking Ball
+2013|Katy Perry|Roar
+2013|Stromae|Papaoutai
+2013|Indila|Dernière danse
+2013|Hozier|Take Me to Church
+2014|Mark Ronson|Uptown Funk
+2014|Taylor Swift|Shake It Off
+2014|Taylor Swift|Blank Space
+2014|Ed Sheeran|Thinking Out Loud
+2014|Sia|Chandelier
+2015|Adele|Hello
+2015|Justin Bieber|Sorry
+2015|Justin Bieber|Love Yourself
+2015|The Weeknd|Can't Feel My Face
+2016|The Weeknd|Starboy
+2017|Ed Sheeran|Shape of You
+2017|Ed Sheeran|Perfect
+2017|Dua Lipa|New Rules
+2017|Camila Cabello|Havana
+2018|Lady Gaga|Shallow
+2018|Ariana Grande|thank u, next
+2018|Lewis Capaldi|Someone You Loved
+2019|Billie Eilish|bad guy
+2019|Dua Lipa|Don't Start Now
+2019|The Weeknd|Blinding Lights
+2019|Tones and I|Dance Monkey
+2019|Shawn Mendes|Señorita
+2019|Harry Styles|Watermelon Sugar
+2020|Dua Lipa|Levitating
+2020|The Weeknd|Save Your Tears
+2021|Olivia Rodrigo|drivers license
+2021|Olivia Rodrigo|good 4 u
+2022|Harry Styles|As It Was
+2022|Taylor Swift|Anti-Hero
+2023|Miley Cyrus|Flowers
+2024|Billie Eilish|BIRDS OF A FEATHER
+2024|Sabrina Carpenter|Espresso
+2024|ROSÉ|APT.
+2024|Lady Gaga|Die With A Smile
+2025|Lady Gaga|Abracadabra
+2025|Alex Warren|Ordinary
+#yrock
+1963|The Beatles|Twist and Shout
+1963|The Beatles|She Loves You
+1964|The Animals|The House of the Rising Sun
+1965|The Beatles|Yesterday
+1965|The Rolling Stones|(I Can't Get No) Satisfaction
+1966|The Rolling Stones|Paint It Black
+1967|The Doors|Light My Fire
+1967|Procol Harum|A Whiter Shade of Pale
+1967|Scott McKenzie|San Francisco
+1968|The Beatles|Hey Jude
+1969|The Beatles|Here Comes the Sun
+1969|Creedence Clearwater Revival|Proud Mary
+1969|David Bowie|Space Oddity
+1969|Led Zeppelin|Whole Lotta Love
+1970|The Beatles|Let It Be
+1970|Creedence Clearwater Revival|Have You Ever Seen the Rain
+1971|Led Zeppelin|Stairway to Heaven
+1971|The Doors|Riders on the Storm
+1972|Deep Purple|Smoke on the Water
+1973|The Rolling Stones|Angie
+1975|Queen|Bohemian Rhapsody
+1975|Pink Floyd|Wish You Were Here
+1976|Eagles|Hotel California
+1977|Queen|We Will Rock You
+1977|Queen|We Are the Champions
+1977|David Bowie|Heroes
+1978|Queen|Don't Stop Me Now
+1978|Blondie|Heart of Glass
+1978|The Police|Roxanne
+1978|Dire Straits|Sultans of Swing
+1978|Toto|Hold the Line
+1979|Pink Floyd|Another Brick in the Wall
+1979|AC/DC|Highway to Hell
+1979|The Police|Message in a Bottle
+1980|AC/DC|Back in Black
+1980|Queen|Another One Bites the Dust
+1980|Blondie|Call Me
+1981|Queen|Under Pressure
+1981|Journey|Don't Stop Believin'
+1981|The Rolling Stones|Start Me Up
+1982|Survivor|Eye of the Tiger
+1982|Toto|Africa
+1982|The Clash|Should I Stay or Should I Go
+1983|The Police|Every Breath You Take
+1983|David Bowie|Let's Dance
+1983|Billy Idol|Rebel Yell
+1984|Queen|I Want to Break Free
+1984|Queen|Radio Ga Ga
+1984|Scorpions|Still Loving You
+1984|Bryan Adams|Summer of '69
+1984|Foreigner|I Want to Know What Love Is
+1985|Dire Straits|Money for Nothing
+1986|Europe|The Final Countdown
+1986|Bon Jovi|Livin' on a Prayer
+1986|Bon Jovi|You Give Love a Bad Name
+1987|Guns N' Roses|Sweet Child O' Mine
+1987|Guns N' Roses|Paradise City
+1987|U2|With or Without You
+1988|Tracy Chapman|Fast Car
+1989|Chris Rea|The Road to Hell
+1990|Scorpions|Wind of Change
+1990|AC/DC|Thunderstruck
+1991|Queen|The Show Must Go On
+1991|Guns N' Roses|November Rain
+1991|Metallica|Nothing Else Matters
+1991|Metallica|Enter Sandman
+1991|R.E.M.|Losing My Religion
+1991|Nirvana|Smells Like Teen Spirit
+1991|Nirvana|Come as You Are
+1991|Red Hot Chili Peppers|Under the Bridge
+1992|4 Non Blondes|What's Up?
+1992|Radiohead|Creep
+1992|R.E.M.|Everybody Hurts
+1993|Aerosmith|Crazy
+1993|The Cranberries|Linger
+1994|The Cranberries|Zombie
+1994|Bon Jovi|Always
+1994|Green Day|Basket Case
+1995|Oasis|Wonderwall
+1995|Oasis|Don't Look Back in Anger
+1997|The Verve|Bitter Sweet Symphony
+1997|Blur|Song 2
+1997|Rammstein|Du hast
+1998|Goo Goo Dolls|Iris
+1998|Aerosmith|I Don't Want to Miss a Thing
+1998|The Offspring|Pretty Fly
+1999|Red Hot Chili Peppers|Californication
+1999|Red Hot Chili Peppers|Otherside
+2000|Linkin Park|In the End
+2000|Bon Jovi|It's My Life
+2000|Coldplay|Yellow
+2000|U2|Beautiful Day
+2001|Nickelback|How You Remind Me
+2002|Red Hot Chili Peppers|Can't Stop
+2002|Coldplay|Clocks
+2003|Linkin Park|Numb
+2003|Evanescence|Bring Me to Life
+2003|The White Stripes|Seven Nation Army
+2003|The Killers|Mr. Brightside
+2004|Franz Ferdinand|Take Me Out
+2004|Green Day|Boulevard of Broken Dreams
+2005|Coldplay|Fix You
+2008|Coldplay|Viva La Vida
+2008|Kings of Leon|Sex on Fire
+2009|Muse|Uprising
+2012|Imagine Dragons|Radioactive
+2013|Arctic Monkeys|Do I Wanna Know?
+2017|Imagine Dragons|Believer
+2017|Måneskin|Beggin'
+#dans
+1975|KC & The Sunshine Band|That's the Way
+1976|Boney M.|Daddy Cool
+1977|Boney M.|Ma Baker
+1977|Bee Gees|Stayin' Alive
+1977|Bee Gees|How Deep Is Your Love
+1977|Donna Summer|I Feel Love
+1977|Baccara|Yes Sir, I Can Boogie
+1978|Boney M.|Rasputin
+1978|Boney M.|Rivers of Babylon
+1978|Gloria Gaynor|I Will Survive
+1978|Village People|Y.M.C.A.
+1978|Chic|Le Freak
+1978|Earth, Wind & Fire|September
+1979|Earth, Wind & Fire|Boogie Wonderland
+1979|Donna Summer|Hot Stuff
+1979|Michael Jackson|Don't Stop 'Til You Get Enough
+1979|Dschinghis Khan|Moskau
+1979|Sister Sledge|We Are Family
+1980|Kool & The Gang|Celebration
+1989|Black Box|Ride on Time
+1989|Technotronic|Pump Up the Jam
+1990|C+C Music Factory|Gonna Make You Sweat
+1992|SNAP!|Rhythm Is a Dancer
+1992|Dr. Alban|It's My Life
+1993|Haddaway|What Is Love
+1993|Corona|The Rhythm of the Night
+1993|2 Unlimited|No Limit
+1994|Rednex|Cotton Eye Joe
+1994|Scatman John|Scatman
+1995|La Bouche|Be My Lover
+1995|Robert Miles|Children
+1995|Faithless|Insomnia
+1997|Daft Punk|Around the World
+1998|Stardust|Music Sounds Better with You
+1998|Eiffel 65|Blue
+1998|Vengaboys|Boom, Boom, Boom, Boom!!
+1999|Gigi D'Agostino|L'amour toujours
+1999|Darude|Sandstorm
+1999|Alice Deejay|Better Off Alone
+1999|Lou Bega|Mambo No. 5
+2000|Modjo|Lady
+2000|Daft Punk|One More Time
+2000|Safri Duo|Played-A-Live
+2002|Benny Benassi|Satisfaction
+2004|Eric Prydz|Call on Me
+2005|Bob Sinclar|Love Generation
+2008|INNA|Hot
+2009|Edward Maya|Stereo Love
+2009|The Black Eyed Peas|I Gotta Feeling
+2011|David Guetta|Titanium
+2011|Avicii|Levels
+2011|LMFAO|Party Rock Anthem
+2012|Loreen|Euphoria
+2012|Swedish House Mafia|Don't You Worry Child
+2013|Avicii|Wake Me Up
+2013|Daft Punk|Get Lucky
+2013|Martin Garrix|Animals
+2014|Calvin Harris|Summer
+2015|Major Lazer|Lean On
+2015|Alan Walker|Faded
+2016|The Chainsmokers|Closer
+2020|Tiësto|The Business
+#yrap
+1979|The Sugarhill Gang|Rapper's Delight
+1982|Grandmaster Flash|The Message
+1990|MC Hammer|U Can't Touch This
+1990|Vanilla Ice|Ice Ice Baby
+1992|House of Pain|Jump Around
+1994|TLC|Waterfalls
+1995|Coolio|Gangsta's Paradise
+1995|2Pac|California Love
+1996|Fugees|Killing Me Softly
+1997|Will Smith|Men In Black
+1999|TLC|No Scrubs
+1999|Dr. Dre|Still D.R.E.
+1999|Destiny's Child|Say My Name
+2000|Eminem|The Real Slim Shady
+2000|Eminem|Stan
+2001|Destiny's Child|Survivor
+2001|Alicia Keys|Fallin'
+2002|Eminem|Lose Yourself
+2002|Eminem|Without Me
+2002|Nelly|Dilemma
+2003|OutKast|Hey Ya!
+2003|50 Cent|In Da Club
+2003|The Black Eyed Peas|Where Is the Love?
+2004|USHER|Yeah!
+2004|Akon|Lonely
+2006|Gnarls Barkley|Crazy
+2007|Timbaland|Apologize
+2007|Kanye West|Stronger
+2007|Flo Rida|Low
+2007|Alicia Keys|No One
+2009|JAY-Z|Empire State Of Mind
+2010|Eminem|Love the Way You Lie
+2012|Macklemore|Thrift Shop
+2015|Wiz Khalifa|See You Again
+2015|Drake|Hotline Bling
+2016|Drake|One Dance
+2017|Kendrick Lamar|HUMBLE.
+2018|Drake|God's Plan
+2024|Kendrick Lamar|Not Like Us
+#latin
+1958|Ritchie Valens|La Bamba
+1987|Gipsy Kings|Bamboléo
+1989|Gipsy Kings|Volare
+1989|Kaoma|Lambada
+1993|Los Del Rio|Macarena
+1995|Ricky Martin|María
+1997|Buena Vista Social Club|Chan Chan
+1998|Shakira|Ojos Así
+1999|Ricky Martin|Livin' la Vida Loca
+1999|Enrique Iglesias|Bailamos
+1999|Santana|Smooth
+1999|Santana|Maria Maria
+2002|Las Ketchup|The Ketchup Song
+2004|Daddy Yankee|Gasolina
+2004|Juanes|La Camisa Negra
+2010|Don Omar|Danza Kuduro
+2011|Michel Teló|Ai Se Eu Te Pego
+2014|Enrique Iglesias|Bailando
+2017|Luis Fonsi|Despacito
+2017|J Balvin|Mi Gente
+2020|Maluma|Hawái
+2022|Bad Bunny|Tití Me Preguntó
+2022|KAROL G|PROVENZA`;
+const CATS=[["tpop","Türkçe pop"],["trock","Türkçe rock"],["trap","Türkçe rap"],["arab","Arabesk"],["ypop","Yabancı pop"],["yrock","Yabancı rock"],["dans","Disko ve dans"],["yrap","Yabancı rap ve R&B"],["latin","Latin"]];
+const TR=["tpop","trock","trap","arab"],YB=["ypop","yrock","dans","yrap","latin"];
+const TCAT={trock:"Cem Karaca|Erkin Koray|Barış Manço|Haluk Levent|Şebnem Ferah|Teoman|Athena|Duman|Özlem Tekin|Mor ve Ötesi|maNga|Emre Aydın|Pinhani|Gripin|Model|Halil Sezai|Can Bonomo",trap:"Cartel|Ceza|Ezhel|Murda|BLOK3|Reynmen",arab:"Orhan Gencebay|İbrahim Tatlıses|Müslüm Gürses|Bergen|İsmail YK|Ahmet Kaya"};
+const tcat=a=>Object.keys(TCAT).find(k=>TCAT[k].split("|").includes(a))||"tpop";
+const mk=(l,k)=>{const[y,a,t]=l.split("|");return{y:+y,a,t,k:k||tcat(a),id:a+"|"+t}};
+const SONGS=RAW.split("\n").map(l=>mk(l));
+{let k;INTL.split("\n").forEach(l=>{if(l[0]==="#")k=l.slice(1);else SONGS.push(mk(l,k))})}
 const ALIAS={"MFÖ":["mfo","mazhar"],"İzel Çelik Ercan":["izel","celik","ercan"],"Modern Folk Üçlüsü":["modern folk","aldinc"],"Klips ve Onlar":["klips"],"Oya Bora":["oya","bora"],"Emrah Karaduman":["karaduman","aleyna"]};
 const ERAS=[["70'ler ve öncesi",0,1979],["80'ler",1980,1989],["90'lar",1990,1999],["2000'ler",2000,2009],["2010'lar",2010,2019],["2020'ler",2020,2099]];
 const ECOL=["#f4a259","#ff8fa3","#ffd54f","#7ddcc0","#8ec9ff","#c9b1ff"];
@@ -396,7 +851,7 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem("zamane_"+k));ret
 const save=(k,v)=>{try{localStorage.setItem("zamane_"+k,JSON.stringify(v))}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let cfg=Object.assign({mode:"cizgi",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5]},load("cfg",{}));
+let cfg=Object.assign({mode:"cizgi",teams:["Takım 1","Takım 2"],goal:7,rounds:6,eras:[0,1,2,3,4,5],cats:[...TR,...YB]},load("cfg",{}));
 let missing=load("missing",[]),played=load("played",[]);
 let G=null;
 
@@ -419,14 +874,14 @@ function pick(list,song){const names=(ALIAS[song.a]||[song.a]).map(norm),t=norm(
   return best}
 /* Sonuç: bulunan kayıt, bulunamazsa null; hiçbir servise ulaşılamazsa hata */
 async function findSong(song){
-  const q=encodeURIComponent(song.a+" "+song.t);let reached=false;
+  const q=encodeURIComponent(song.a+" "+song.t);let reached=false,busy=false;
   try{const d=await jsonp("https://api.deezer.com/search?q="+q+"&limit=15&output=jsonp");
-    if(d&&d.data){reached=true;const r=pick(d.data.map(x=>({url:x.preview,artist:x.artist.name,title:x.title,link:x.link,src:"Deezer"})),song);if(r)return{...r,at:Date.now()}}}catch(e){}
+    if(!d||!d.data)busy=true;if(d&&d.data){reached=true;const r=pick(d.data.map(x=>({url:x.preview,artist:x.artist.name,title:x.title,link:x.link,src:"Deezer"})),song);if(r)return{...r,at:Date.now()}}}catch(e){busy=true}
   try{const d=await jsonp("https://itunes.apple.com/search?term="+q+"&country=tr&media=music&entity=song&limit=15");
     if(d&&d.results){reached=true;const r=pick(d.results.map(x=>({url:x.previewUrl,artist:x.artistName||"",title:x.trackName||"",link:x.trackViewUrl,src:"Apple Music"})),song);if(r)return{...r,at:Date.now()}}}catch(e){}
-  if(!reached)throw new Error("offline");
+  if(!reached||busy)throw new Error("offline");
   return null}
-const pool=()=>SONGS.filter(s=>!missing.includes(s.id)&&cfg.eras.some(i=>s.y>=ERAS[i][1]&&s.y<=ERAS[i][2]));
+const pool=()=>SONGS.filter(s=>!missing.includes(s.id)&&cfg.cats.includes(s.k)&&cfg.eras.some(i=>s.y>=ERAS[i][1]&&s.y<=ERAS[i][2]));
 function markMissing(s){if(!missing.includes(s.id)){missing.push(s.id);save("missing",missing)}}
 function takeSong(){ // aynı oyunda tekrar yok; eski oyunlarda çalınmayanlar önce gelir
   let p=pool().filter(s=>!G.used.includes(s.id));if(!p.length)return null;
@@ -465,10 +920,12 @@ function home(){stop();const saved=load("game",null),n=pool().length;
   ${cfg.teams.length<6?`<button data-a="add">Takım ekle</button>`:""}
   <h3>${cfg.mode==="cizgi"?"Kaç kart toplayan kazanır?":"Herkes kaç şarkı dinlesin?"}</h3>
   <div class="row eq">${(cfg.mode==="cizgi"?[5,7,10]:[4,6,10]).map(v=>`<button class="${(cfg.mode==="cizgi"?cfg.goal:cfg.rounds)===v?"on":""}" data-a="goal" data-v="${v}">${v}</button>`).join("")}</div>
+  <h3>Müzik türü</h3><div class="row eq" style="margin-bottom:8px">${[["Hepsi","all"],["Sadece Türkçe","tr"],["Sadece yabancı","yb"]].map(q=>`<button data-a="catset" data-v="${q[1]}">${q[0]}</button>`).join("")}</div>
+  <div class="row">${CATS.map(c=>`<button class="${cfg.cats.includes(c[0])?"on":""}" data-a="cat" data-v="${c[0]}" aria-pressed="${cfg.cats.includes(c[0])}">${esc(c[1])} <small>${SONGS.filter(s=>s.k===c[0]).length}</small></button>`).join("")}</div>
   <h3>Dönemler</h3><div class="row">${ERAS.map((e,i)=>`<button class="${cfg.eras.includes(i)?"on":""}" data-a="era" data-v="${i}" aria-pressed="${cfg.eras.includes(i)}">${e[0]}</button>`).join("")}</div>
-  <p class="small" style="margin-top:10px">Seçilen dönemlerde ${n} şarkı var.</p>
+  <p class="small" style="margin-top:10px">Seçimine uyan ${n} şarkı var.</p>
   <button class="main" data-a="start" ${n<cfg.teams.length*6?"disabled":""}>Yeni oyun başlat</button>
-  ${n<cfg.teams.length*6?`<p class="small" style="margin-top:8px">Bu kadar takım için daha fazla dönem seç.</p>`:""}
+  ${n<cfg.teams.length*6?`<p class="small" style="margin-top:8px">Bu kadar takım için daha fazla tür veya dönem seç.</p>`:""}
   <div class="foot"><div class="row" style="justify-content:center"><button data-a="rules">Nasıl oynanır?</button><button data-a="check">Şarkıları kontrol et</button></div>
   <p class="small" style="margin-top:14px">Şarkı önizlemeleri: Deezer ve Apple Music<br>Sürüm ${VERSION}</p></div>`}
 function rules(){app.innerHTML=`<h2>Nasıl oynanır?</h2>
@@ -477,14 +934,14 @@ function rules(){app.innerHTML=`<h2>Nasıl oynanır?</h2>
  <h3>Yıl avı</h3><p>Tam yılı bilirsen 5 puan alırsın. 1 yıl farkta 4, 3 yıla kadar farkta 3, 5 yıla kadar farkta 2, 10 yıla kadar farkta 1 puan var. Şarkıyı ve söyleyeni bilene 1 puan daha verilir.</p>
  <button class="main" data-a="home">Ana menüye dön</button>`;scrollTo(0,0)}
 let checking=0;
-async function check(){const me=++checking;missing=[];save("missing",missing);let done=0,off=0;const miss=[],q=[...SONGS];
-  app.innerHTML=`<h2>Şarkılar kontrol ediliyor</h2><p>Her şarkının dinlenebilir olup olmadığına bakılıyor. Yaklaşık bir dakika sürer.</p><p class="yr" id="cn">0</p><p>/ ${SONGS.length} şarkı</p><button data-a="home">Vazgeç</button>`;
-  const work=async()=>{while(q.length&&me===checking&&off<5){const s=q.shift();try{const r=await findSong(s);if(!r)miss.push(s)}catch(e){off++}
+async function check(){const me=++checking;const old=missing;missing=[];const list=pool();missing=old;let done=0,off=0;const miss=[],q=[...list];
+  app.innerHTML=`<h2>Şarkılar kontrol ediliyor</h2><p>Her şarkının dinlenebilir olup olmadığına bakılıyor. Yaklaşık ${Math.ceil(list.length/150)} dakika sürer.</p><p class="yr" id="cn">0</p><p>/ ${list.length} şarkı</p><button data-a="home">Vazgeç</button>`;
+  const work=async()=>{while(q.length&&me===checking&&off<9){const s=q.shift();try{const r=await findSong(s);if(!r)miss.push(s);off=0}catch(e){off++;q.push(s);await new Promise(r=>setTimeout(r,2500));continue}
      done++;const c=$("#cn");if(c)c.textContent=done;await new Promise(r=>setTimeout(r,500))}};
   await Promise.all([work(),work(),work()]);if(me!==checking)return;
-  if(off>=5){app.innerHTML=`<h2>Müzik servisine ulaşılamadı</h2><p>İnternet bağlantını kontrol edip tekrar dene.</p><button class="main" data-a="home">Ana menüye dön</button>`;return}
-  missing=miss.map(s=>s.id);save("missing",missing);
-  app.innerHTML=`<h2>${SONGS.length-miss.length} şarkı hazır</h2>${miss.length?`<p>Şu ${miss.length} şarkı bulunamadı ve oyunda çıkmayacak:</p><ul>${miss.map(s=>`<li>${esc(s.a)} – ${esc(s.t)}</li>`).join("")}</ul>`:"<p>Bütün şarkılar dinlenebiliyor.</p>"}<button class="main" data-a="home">Ana menüye dön</button>`}
+  if(off>=9){app.innerHTML=`<h2>Müzik servisine ulaşılamadı</h2><p>İnternet bağlantını kontrol edip tekrar dene.</p><button class="main" data-a="home">Ana menüye dön</button>`;return}
+  missing=[...missing.filter(id=>!list.some(s=>s.id===id)),...miss.map(s=>s.id)];save("missing",missing);
+  app.innerHTML=`<h2>${list.length-miss.length} şarkı hazır</h2>${miss.length?`<p>Şu ${miss.length} şarkı bulunamadı ve oyunda çıkmayacak:</p><ul>${miss.map(s=>`<li>${esc(s.a)} – ${esc(s.t)}</li>`).join("")}</ul>`:"<p>Bütün şarkılar dinlenebiliyor.</p>"}<button class="main" data-a="home">Ana menüye dön</button>`}
 
 /* ---------- oyun ---------- */
 const persist=()=>{if(G)save("game",{...G,phase:G.phase==="reveal"?"reveal":"place"})};
@@ -512,7 +969,7 @@ function draw(){const t=T(),cz=G.mode==="cizgi";
     const ops=G.teams.map((x,i)=>[x,i]).filter(([x,i])=>i!==G.turn&&x.stars>0);
     right+=`<div class="act">${G.picking?`<p><b>Kim itiraz ediyor?</b> (1 ★)</p><div class="row">${ops.map(([x,i])=>`<button data-a="who" data-v="${i}">${esc(x.n)}</button>`).join("")}<button data-a="nochal">Vazgeç</button></div>`:
       `<button class="main" data-a="open" ${G.sel===null||(G.ch!=null&&G.chSel===null)?"disabled":""}>Kartı aç</button>${G.sel!==null&&G.ch==null&&ops.length?`<div class="row eq" style="margin-top:8px"><button data-a="chal">İtiraz var!</button></div>`:""}`}</div>`
-  }else right=`<h2>Sence hangi yıl çıktı?</h2><div class="yr" id="yr">${G.guess}</div><input type="range" min="1965" max="2026" value="${G.guess}" id="rng" aria-label="Yıl"><div class="row eq"><button data-a="step" data-v="-1">1 yıl geri</button><button data-a="step" data-v="1">1 yıl ileri</button></div><div class="act"><button class="main" data-a="open" ${ready?"":"disabled"}>Cevabı göster</button></div>`;
+  }else right=`<h2>Sence hangi yıl çıktı?</h2><div class="yr" id="yr">${G.guess}</div><input type="range" min="1955" max="2026" value="${G.guess}" id="rng" aria-label="Yıl"><div class="row eq"><button data-a="step" data-v="-1">1 yıl geri</button><button data-a="step" data-v="1">1 yıl ileri</button></div><div class="act"><button class="main" data-a="open" ${ready?"":"disabled"}>Cevabı göster</button></div>`;
   app.innerHTML=scoreH()+`<div class="game"><div class="stage"><h2 style="color:${t.c}">Sıra: ${esc(t.n)}</h2>
    <button class="disc ${playing?"spin":""}" style="--c:${t.c}" data-a="play" aria-label="${playing?"Durdur":"Şarkıyı çal"}" ${ready?"":"disabled"}><i>${playing?ICO.pause:ICO.play}</i></button>
    <div class="bar"><div></div></div><p id="note" class="small" role="status">${ready?"Dinlemek için plağa dokun.":"Şarkı hazırlanıyor…"}</p>
@@ -546,6 +1003,7 @@ function finish(){stop();const cz=G.mode==="cizgi",v=t=>cz?t.cards.length*10+t.s
 
 const A={
  mode:v=>{cfg.mode=v;home()},goal:v=>{cfg[cfg.mode==="cizgi"?"goal":"rounds"]=+v;home()},
+ cat:v=>{cfg.cats=cfg.cats.includes(v)?cfg.cats.filter(x=>x!==v):[...cfg.cats,v];home()},catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:[...TR,...YB];home()},
  era:v=>{v=+v;cfg.eras=cfg.eras.includes(v)?cfg.eras.filter(x=>x!==v):[...cfg.eras,v];home()},
  add:()=>{let k=cfg.teams.length+1;while(cfg.teams.includes("Takım "+k))k++;cfg.teams.push("Takım "+k);home()},del:v=>{cfg.teams.splice(+v,1);home()},
  start,rules,check,home:()=>{checking++;save("cfg",cfg);home()},
@@ -554,7 +1012,7 @@ const A={
  skip:()=>{if(G.mode==="cizgi"&&!G.free){if(T().stars<1)return;T().stars--}newTurn()},
  slot:v=>{if(G.picking)return;v=+v;if(G.ch!=null){if(v!==G.sel)G.chSel=v}else G.sel=v;draw()},
  chal:()=>{G.picking=true;draw()},nochal:()=>{G.picking=false;draw()},who:v=>{G.ch=+v;G.chSel=null;G.picking=false;draw()},
- step:v=>{G.guess=Math.min(2026,Math.max(1965,G.guess+ +v));$("#yr").textContent=G.guess;$("#rng").value=G.guess},
+ step:v=>{G.guess=Math.min(2026,Math.max(1955,G.guess+ +v));$("#yr").textContent=G.guess;$("#rng").value=G.guess},
  open:open_,knew,next};
 app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 app.addEventListener("input",e=>{if(e.target.id==="rng"){G.guess=+e.target.value;$("#yr").textContent=G.guess}else if(e.target.dataset.i){cfg.teams[+e.target.dataset.i]=e.target.value;save("cfg",cfg)}});
