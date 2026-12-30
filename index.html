@@ -42,7 +42,7 @@ input[type=text]{font:inherit;font-weight:700;width:100%;min-width:0;padding:11p
 #app{transition:transform .6s ease-in-out}#app.flip{transform:rotate(180deg)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.lang{display:flex;gap:6px}.lang button{padding:7px 13px;min-height:44px}
 .stepper{display:flex;align-items:center;gap:14px}.stepper button{width:64px;font-size:28px;line-height:1;padding:0;min-height:54px!important}.stepper output{min-width:72px;text-align:center;font-size:46px;line-height:1.1;font-weight:900;color:var(--sun);font-variant-numeric:tabular-nums}
-.sets button{flex:1 1 auto!important;padding:8px 10px;font-size:15px}.nums button{padding:0;font-size:20px;white-space:nowrap}.hint{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+.film{display:block;margin-top:6px;font-weight:700;font-size:17px}.sets{flex-wrap:wrap}.sets button{flex:1 1 auto!important;padding:8px 10px;font-size:15px}.nums button{padding:0;font-size:20px;white-space:nowrap}.hint{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
 .cnt{white-space:nowrap;display:inline-block;margin-top:4px;padding:2px 10px;border-radius:10px;background:var(--dark);font-weight:700;font-size:16px}
 .last{color:var(--sun)}
 .game{display:grid;gap:18px;margin-top:12px}
@@ -191,7 +191,7 @@ html.good,html.good body{background:#0f6b45}html.bad,html.bad body{background:#7
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 "use strict";
-const VERSION="1.7";
+const VERSION="1.8";
 // yıl|sanatçı|şarkı  (yıl = şarkının ilk çıkış yılı)
 const RAW=`1968|Cem Karaca|Resimdeki Gözyaşları
 1970|Barış Manço|Dağlar Dağlar
@@ -953,8 +953,122 @@ const INTL=`#ypop
 2020|Maluma|Hawái
 2022|Bad Bunny|Tití Me Preguntó
 2022|KAROL G|PROVENZA`;
-const CATS=[["tpop","Türkçe pop","Türkischer Pop"],["trock","Türkçe rock","Türkischer Rock"],["trap","Türkçe rap","Türkischer Rap"],["arab","Arabesk","Arabesk"],["ypop","Yabancı pop","Internationaler Pop"],["yrock","Yabancı rock","Internationaler Rock"],["dans","Disko ve dans","Disco und Dance"],["yrap","Yabancı rap ve R&amp;B","Hip-Hop und R&amp;B"],["latin","Latin","Latin"]];
-const TR=["tpop","trock","trap","arab"],YB=["ypop","yrock","dans","yrap","latin"];
+// film ve dizi müzikleri: yıl|sanatçı|şarkı|film|zorluk
+const FILM=`#tfilm
+1975|Melih Kibar|Hababam Sınıfı|Hababam Sınıfı|1
+1978|Melih Kibar|Neşeli Günler|Neşeli Günler|2
+1978|Cahit Berkay|Selvi Boylum Al Yazmalım|Selvi Boylum Al Yazmalım|1
+1993|Yeni Türkü|Bana Bir Masal Anlat Baba|Süper Baba|1
+1996|Erkan Oğur|Eşkıya|Eşkıya|3
+2001|Kardeş Türküler|Vizontele|Vizontele|3
+2003|Gökhan Kırdar|Cendere|Kurtlar Vadisi|1
+2005|Evanthia Reboutsika|Babam ve Oğlum|Babam ve Oğlum|2
+2006|Toygar Işıklı|Yaprak Dökümü|Yaprak Dökümü|2
+2007|Toygar Işıklı|Dudaktan Kalbe|Dudaktan Kalbe|3
+2008|Toygar Işıklı|Aşk-ı Memnu|Aşk-ı Memnu|1
+2009|Toygar Işıklı|Eyşan|Ezel|1
+2009|Toygar Işıklı|Ezel|Ezel|1
+2011|Toygar Işıklı|Kuzey Güney|Kuzey Güney|2
+2012|Toygar Işıklı|Karadayı|Karadayı|2
+2013|Toygar Işıklı|Medcezir|Medcezir|2
+2014|Farah Zeynep Abdullah|Gel Ya Da Git|Unutursam Fısılda|3
+2015|Toygar Işıklı|Kara Sevda|Kara Sevda|2
+2016|Toygar Işıklı|İçerde|İçerde|3
+2017|Toygar Işıklı|Çukur|Çukur|1
+2014|Alpay Göktekin|Diriliş|Diriliş: Ertuğrul|2
+2021|Toygar Işıklı|Yargı|Yargı|3
+#yfilm
+1961|Audrey Hepburn|Moon River|Breakfast at Tiffany's|4
+1962|John Barry|James Bond Theme|James Bond|1
+1963|Henry Mancini|The Pink Panther Theme|The Pink Panther|1
+1964|Shirley Bassey|Goldfinger|Goldfinger|3
+1966|Ennio Morricone|The Good, the Bad and the Ugly|The Good, the Bad and the Ugly|1
+1966|Lalo Schifrin|Mission: Impossible|Mission: Impossible|1
+1968|Ennio Morricone|C'era una volta il West|Once Upon a Time in the West|3
+1969|B.J. Thomas|Raindrops Keep Fallin' on My Head|Butch Cassidy and the Sundance Kid|4
+1970|Francis Lai|Love Story|Love Story|3
+1971|Shirley Bassey|Diamonds Are Forever|Diamonds Are Forever|4
+1972|Nino Rota|Love Theme From The Godfather|The Godfather|1
+1973|Wings|Live and Let Die|Live and Let Die|4
+1976|Bill Conti|Gonna Fly Now|Rocky|1
+1977|John Williams|Star Wars|Star Wars|1
+1977|Carly Simon|Nobody Does It Better|The Spy Who Loved Me|5
+1978|John Travolta|You're the One That I Want|Grease|2
+1978|John Travolta|Summer Nights|Grease|3
+1980|Irene Cara|Fame|Fame|3
+1981|Vangelis|Chariots of Fire|Chariots of Fire|2
+1981|John Williams|Raiders March|Raiders of the Lost Ark|2
+1982|Stu Phillips|Knight Rider|Knight Rider|1
+1983|Irene Cara|Flashdance... What a Feeling|Flashdance|1
+1983|Michael Sembello|Maniac|Flashdance|2
+1984|Kenny Loggins|Footloose|Footloose|2
+1984|Ray Parker Jr.|Ghostbusters|Ghostbusters|1
+1984|Limahl|The NeverEnding Story|The NeverEnding Story|2
+1984|Harold Faltermeyer|Axel F|Beverly Hills Cop|1
+1984|Jan Hammer|Miami Vice Theme|Miami Vice|3
+1985|Huey Lewis & The News|The Power of Love|Back to the Future|2
+1985|Simple Minds|Don't You (Forget About Me)|The Breakfast Club|2
+1985|Duran Duran|A View to a Kill|A View to a Kill|4
+1986|Berlin|Take My Breath Away|Top Gun|1
+1986|Kenny Loggins|Danger Zone|Top Gun|2
+1987|Bill Medley|(I've Had) The Time of My Life|Dirty Dancing|1
+1987|Patrick Swayze|She's Like the Wind|Dirty Dancing|3
+1988|Ennio Morricone|Cinema Paradiso|Cinema Paradiso|3
+1989|Samuel E. Wright|Under the Sea|The Little Mermaid|3
+1991|Bryan Adams|(Everything I Do) I Do It for You|Robin Hood: Prince of Thieves|2
+1992|Whitney Houston|I Have Nothing|The Bodyguard|3
+1993|John Williams|Theme from Jurassic Park|Jurassic Park|2
+1993|John Williams|Theme from Schindler's List|Schindler's List|3
+1994|Elton John|Can You Feel the Love Tonight|The Lion King|2
+1994|Wet Wet Wet|Love Is All Around|Four Weddings and a Funeral|3
+1995|Tina Turner|GoldenEye|GoldenEye|3
+1995|The Rembrandts|I'll Be There for You|Friends|1
+1999|Ronan Keating|When You Say Nothing at All|Notting Hill|3
+2000|Hans Zimmer|Now We Are Free|Gladiator|2
+2000|LeAnn Rimes|Can't Fight the Moonlight|Coyote Ugly|3
+2001|John Williams|Hedwig's Theme|Harry Potter|1
+2001|Yann Tiersen|Comptine d'un autre été|Amélie|2
+2001|Christina Aguilera|Lady Marmalade|Moulin Rouge!|2
+2003|Klaus Badelt|He's a Pirate|Pirates of the Caribbean|1
+2008|A.R. Rahman|Jai Ho|Slumdog Millionaire|3
+2010|Hans Zimmer|Time|Inception|2
+2011|Ramin Djawadi|Game of Thrones|Game of Thrones|1
+2013|Idina Menzel|Let It Go|Frozen|1
+2014|Hans Zimmer|Cornfield Chase|Interstellar|2
+2015|Ellie Goulding|Love Me Like You Do|Fifty Shades of Grey|2
+2015|Sam Smith|Writing's on the Wall|Spectre|3
+2016|Justin Timberlake|CAN'T STOP THE FEELING!|Trolls|2
+2016|Ryan Gosling|City of Stars|La La Land|3
+2016|Kyle Dixon & Michael Stein|Stranger Things|Stranger Things|2
+2017|Keala Settle|This Is Me|The Greatest Showman|4
+2017|Cecilia Krull|My Life Is Going On|La Casa de Papel|1
+2018|Post Malone|Sunflower|Spider-Man: Into the Spider-Verse|2
+2020|Billie Eilish|No Time To Die|No Time to Die|3
+2022|Lady Gaga|Hold My Hand|Top Gun: Maverick|4
+2023|Billie Eilish|What Was I Made For?|Barbie|2
+2025|HUNTR/X|Golden|KPop Demon Hunters|2`;
+// başka türde duran ama filmden de bilinen şarkılar: sanatçı|şarkı|film
+const FTAG=`Survivor|Eye of the Tiger|Rocky III
+Céline Dion|My Heart Will Go On|Titanic
+Whitney Houston|I Will Always Love You|The Bodyguard
+Adele|Skyfall|Skyfall
+Lady Gaga|Shallow|A Star Is Born
+Aerosmith|I Don't Want to Miss a Thing|Armageddon
+Goo Goo Dolls|Iris|City of Angels
+Bee Gees|Stayin' Alive|Saturday Night Fever
+Bee Gees|How Deep Is Your Love|Saturday Night Fever
+Coolio|Gangsta's Paradise|Dangerous Minds
+Eminem|Lose Yourself|8 Mile
+Will Smith|Men In Black|Men in Black
+Wiz Khalifa|See You Again|Furious 7
+Stevie Wonder|I Just Called to Say I Love You|The Woman in Red
+Simon & Garfunkel|Mrs. Robinson|The Graduate
+Blondie|Call Me|American Gigolo
+Prince|Purple Rain|Purple Rain
+Elvis Presley|Jailhouse Rock|Jailhouse Rock
+Pharrell Williams|Happy|Despicable Me 2`;
+const CATS=[["tpop","Türkçe pop","Türkischer Pop"],["trock","Türkçe rock","Türkischer Rock"],["trap","Türkçe rap","Türkischer Rap"],["arab","Arabesk","Arabesk"],["tfilm","Türk film müziği","Türkische Filmmusik"],["ypop","Yabancı pop","Internationaler Pop"],["yrock","Yabancı rock","Internationaler Rock"],["dans","Disko ve dans","Disco und Dance"],["yrap","Yabancı rap ve R&amp;B","Hip-Hop und R&amp;B"],["latin","Latin","Latin"],["yfilm","Yabancı film müziği","Internationale Filmmusik"]];
+const TR=["tpop","trock","trap","arab","tfilm"],YB=["ypop","yrock","dans","yrap","latin","yfilm"];
 const LEVELS=[["Çok kolay","Sehr leicht"],["Kolay","Leicht"],["Orta","Mittel"],["Zor","Schwer"],["Çok zor","Sehr schwer"]];
 // zorluk: listede olmayan şarkılar "Orta" sayılır
 const LEV={1:`Dağlar Dağlar;Batsın Bu Dünya;Hatasız Kul Olmaz;Sarı Çizmeli Mehmet Ağa;Gülpembe;Dönence;Arkadaşım Eşek;Alla Beni Pulla Beni;Firuze;Halil İbrahim Sofrası;Sen Ağlama;Geri Dön;Ele Güne Karşı;Mavi Mavi;Allah Allah;Domates Biber Patlıcan;Kara Sevda;Gidiyorum;Şinanay;Belalım;Hadi Bakalım;Gülümse;Abone;Islak Islak;Med Cezir;Yaparım Bilirsin;Hepsi Senin mi;Kış Güneşi;Unutmamalı;Gül Döktüm Yollarına;Karabiberim;Benimle Oynama;Delikanlım;Haydi Söyle;Kum Gibi;Her Gece;Araba;Şımarık;Ölürüm Sana;İkimizin Yerine;Aya Benzer;Papatya;Paramparça;Elbette;Kuzu Kuzu;Hüp;12 Dev Adam;Everyway That I Can;Dudu;Of Of;Bir Derdim Var;Afili Yalnızlık;Aşkı Bulamam Ben;Çakkıdı;Shake It Up;Düm Tek Tek;Bi' An Gel;Yakar Geçerim;Sevdanın Son Vuruşu;Öp;Evli Mutlu Çocuklu;Yatcaz Kalkcaz Ordayım;Kalbimin Tek Sahibine;Nerdesin Aşkım;Bangır Bangır;Miş Miş;Yolla;Sen Olsan Bari;Cevapsız Çınlama;Aşkın Olayım;Martılar;Arıyorum;Geççek;Antidepresan;Hileli;Ayağında Kundura;Peki Peki Anladık;Tamirci Çırağı;İşte Öyle Bir Şey;Uykusuz Her Gece;Git;Resimdeki Gözyaşları;Dancing Queen;Billie Jean;Beat It;Thriller;Last Christmas;Cheri Cheri Lady;You're My Heart, You're My Soul;Brother Louie;I Will Always Love You;My Heart Will Go On;Barbie Girl;Wannabe;...Baby One More Time;Whenever, Wherever;Hips Don't Lie;Waka Waka;Dragostea Din Tei;Umbrella;Poker Face;Bad Romance;Rolling in the Deep;Someone Like You;Gangnam Style;Happy;Shape of You;Blinding Lights;Dance Monkey;Flowers;APT.;We Will Rock You;We Are the Champions;Bohemian Rhapsody;Hotel California;The Final Countdown;Wind of Change;Smells Like Teen Spirit;Zombie;Seven Nation Army;Numb;Rasputin;Daddy Cool;Stayin' Alive;I Will Survive;Y.M.C.A.;What Is Love;Rhythm Is a Dancer;Blue;Mambo No. 5;I Gotta Feeling;Titanium;Wake Me Up;Gangsta's Paradise;Lose Yourself;Yeah!;Lambada;Macarena;Bamboléo;Livin' la Vida Loca;The Ketchup Song;Gasolina;Danza Kuduro;Ai Se Eu Te Pego;Bailando;Despacito;Eye of the Tiger;Sweet Dreams;Take On Me;L'italiano;Felicità;Toxic;I Want It That Way;Everybody`,2:`Kaybolan Yıllar;Haydi Gel Benimle Ol;Diday Diday Day;Nilüfer|Geceler;Ezhel|Geceler;Yaz Yaz Yaz;Sakin Ol;Tuana;8.15 Vapuru;Bu Kız Beni Görmeli;Suç Bende;Yalan;Köprüaltı;Yalanın Batsın;Sen Yoluna Ben Yoluma;Her Şeyi Yak;Sil Baştan;Cambaz;Zalim;Kırmızı;Seni Kendime Sakladım;Afedersin;Bombabomba.com;Deli;Deli Oğlan;Senden Daha Güzel;Cevapsız Sorular;Evlenmeliyiz;Poşet;Durma Yağmur Durma;Değmesin Ellerimiz;Aşk Kaç Beden Giyer;Hayat Öpücüğü;Unuttun mu Beni;Yeni Biri;İsyan;Bir Güzellik Yap;Giderli Şarkılar;İltimas;Gel;Yankı;Okyanus;Beni Çok Sev;Prens & Prenses;Eteği Belinde;Bir İhtimal Biliyorum;Farkımız Var;Ela;Aya;Küçük Bir Yol;Hay Hay;Ateşe Düştüm;Bi' Tek Ben Anlarım;Affetmem;Pişman Değilim;Sevmeyi Denemedin;Zamansızdık;Arıyo;KTS;Yaşanacaksa;Acıların Kadını;Mamma Mia;Money, Money, Money;Azzurro;Sarà perché ti amo;Non, je ne regrette rien;My Way;Imagine;Oh, Pretty Woman;What a Wonderful World;Smooth Criminal;Bad;They Don't Care About Us;Like a Virgin;La Isla Bonita;Like a Prayer;Hung Up;Girls Just Want to Have Fun;Lionel Richie|Hello;I Just Called to Say I Love You;Careless Whisper;Never Gonna Give You Up;I Wanna Dance with Somebody;Don't Worry Be Happy;Maria Magdalena;Voyage voyage;Live Is Life;99 Luftballons;All That She Wants;Happy Nation;Believe;Can't Get You Out of My Head;Hero;Oops!... I Did It Again;You're Beautiful;Crazy in Love;Single Ladies;Don't Stop the Music;Diamonds;Just Dance;Firework;Roar;Alors on danse;Papaoutai;Je veux;Dernière danse;Sorry;Somebody That I Used to Know;Call Me Maybe;Adele|Hello;Skyfall;Just the Way You Are;Uptown Funk;All of Me;Chandelier;Perfect;Havana;Shallow;bad guy;Señorita;Someone You Loved;Levitating;As It Was;Espresso;BIRDS OF A FEATHER;Die With A Smile;Yesterday;Hey Jude;Let It Be;Another Brick in the Wall;Smoke on the Water;Don't Stop Me Now;I Want to Break Free;The Show Must Go On;Back in Black;Every Breath You Take;Africa;Bon Jovi|It's My Life;Dr. Alban|It's My Life;Sweet Child O' Mine;November Rain;Nothing Else Matters;Losing My Religion;What's Up?;Creep;In the End;Bring Me to Life;Californication;Viva La Vida;Believer;Beggin';Du hast;Rivers of Babylon;Moskau;September;Celebration;Pump Up the Jam;No Limit;The Rhythm of the Night;Scatman;Boom, Boom, Boom, Boom!!;L'amour toujours;One More Time;Get Lucky;Stereo Love;Party Rock Anthem;Lean On;Faded;Summer;Love Generation;Hot;U Can't Touch This;Ice Ice Baby;The Real Slim Shady;Without Me;Lonely;See You Again;Stronger;La Bamba;Volare;Smooth;La Camisa Negra;Bailamos;María`,4:`Kaç Yıl Geçti Aradan;Beni Unutma;Gözlerinin Hapsindeyim;Raptiye Rap Rap;Ayı;Yerine Sevemem;Bir Anda;Detay;Vur Yüreğim;Oh Oh;Gitme;İstanbul'da Sonbahar;Ben Şarkımı Söylerken;Sorma Kalbim;Melek;For Real;Aman Aman;Perişanım Şimdi;Vitrin;Kim Dokunduysa Sana;Pare Pare;Elleri Ellerime;Muamma;Rengarenk;Acımayacak;Hoşça Kal;Vay;Geri Dönüş Olsa;Es;Öyle Dertli;Yürek;Ya Ya Ya Ya;Vaziyetler;Alt Dudak;Mor;Janti;Çay Simit;Nabız;Efsane Sensin;Geliyorum Yanına;Perişanım;Coş Dalgalan;Yalancı;İmdat;Feryat;Bundan Böyle;Azar Azar;Lan;Tek Başıma;Rüya;Umrumda Değil;Yaz Aşkım;Aşk Her Şeyi Affeder mi;Cartel;Rakkas;Kavak Yelleri;Derdim Olsun;Jailhouse Rock;Respect;Mrs. Robinson;Bridge Over Troubled Water;Ain't No Sunshine;Rocket Man;Superstition;SOS;Chiquitita;Just Can't Get Enough;In the Air Tonight;I Like Chopin;I'm Still Standing;Time After Time;All Night Long;Holiday;Into the Groove;Papa Don't Preach;Kiss;Faith;It's a Sin;The Look;Listen to Your Heart;Personal Jesus;Another Day in Paradise;Earth Song;Joyride;The Sign;Go West;Man! I Feel Like a Woman!;Genie in a Bottle;Feel;Cry Me a River;Beautiful;Say It Right;Party in the U.S.A.;Royals;Can't Feel My Face;Watermelon Sugar;drivers license;good 4 u;Anti-Hero;Ordinary;thank u, next;Love Yourself;Blank Space;Love Story;Twist and Shout;She Loves You;The House of the Rising Sun;Paint It Black;Here Comes the Sun;Space Oddity;Angie;Wish You Were Here;Heroes;Heart of Glass;Message in a Bottle;Should I Stay or Should I Go;Let's Dance;Radio Ga Ga;Summer of '69;Paradise City;Aerosmith|Crazy;Gnarls Barkley|Crazy;Basket Case;Don't Look Back in Anger;Song 2;Iris;Otherside;Yellow;Beautiful Day;How You Remind Me;Can't Stop;Clocks;Mr. Brightside;Fix You;Sex on Fire;Uprising;Radioactive;Do I Wanna Know?;Come as You Are;Boogie Wonderland;Don't Stop 'Til You Get Enough;Ride on Time;Children;Insomnia;Around the World;Better Off Alone;Satisfaction;Don't You Worry Child;Closer;The Business;Men In Black;No Scrubs;Stan;Survivor;Hey Ya!;Where Is the Love?;Apologize;No One;Hotline Bling;One Dance;God's Plan;Not Like Us;Ojos Así;Maria Maria;Hawái;Tití Me Preguntó;PROVENZA`,5:`Şaşkın;Delisin;Olmaz Olsun;Ali Yazar Veli Bozar;Sufi;Gir Kanıma;Serserim Benim;Yaşandı Bitti;Neden;Mayın Tarlası;Bitti Rüya;Sevda Çiçeği;Yerli Plaka;Hele Bi Gel;İndir;Dibine Kadar;Pembe Mezarlık;Olmamış mı;Suspus;Sadece;Lal;Dönme Dolap;Şirket;Your Song;Lean on Me;Der Kommissar;Remember the Time;Quit Playing Games;Rock DJ;I'm Like a Bird;Don't Know Why;Riders on the Storm;Sultans of Swing;Hold the Line;Under Pressure;Start Me Up;Rebel Yell;Money for Nothing;The Road to Hell;Everybody Hurts;Linger;Pretty Fly;Take Me Out;That's the Way;I Feel Love;Le Freak;Gonna Make You Sweat;Music Sounds Better with You;Played-A-Live;Jump Around;Waterfalls;California Love;Say My Name;Fallin';Thrift Shop;HUMBLE.;Benimle Oynar mısın;Vak The Rock;Mor Menekşe;Ayrılmam;Anladım ki;Sevmek Zamanı;Vurur;Eğrisi Doğrusu;Beni Ağlatma;Dinle;Zor Kadın;Sigara;Belki Alışman Lazım;Küçüğüm;Dilli Düdük;Acısa da Öldürmez;Meczup;Love Me Back;İyileşiyorum;Olsun;Visal;Dudak;Adam;Vazgeçtim Dünyadan;Amatör;Nilüfer;Tainted Love;What's Love Got to Do with It;Rock Me Amadeus;Karma Chameleon;The Way You Make Me Feel;Angels;SexyBack;Maneater;Only Girl;Abracadabra;Light My Fire;A Whiter Shade of Pale;San Francisco;Proud Mary;Whole Lotta Love;Have You Ever Seen the Rain;Roxanne;Call Me;Don't Stop Believin';I Want to Know What Love Is;Fast Car;Under the Bridge;Bitter Sweet Symphony;Yes Sir, I Can Boogie;We Are Family;Lady;Euphoria;Rapper's Delight;The Message;Still D.R.E.;Empire State Of Mind;Chan Chan`};
@@ -963,7 +1077,11 @@ const TCAT={trock:"Cem Karaca|Erkin Koray|Barış Manço|Haluk Levent|Şebnem Fe
 const tcat=a=>Object.keys(TCAT).find(k=>TCAT[k].split("|").includes(a))||"tpop";
 const mk=(l,k)=>{const[y,a,t]=l.split("|");return{y:+y,a,t,k:k||tcat(a),d:LMAP[a+"|"+t]||LMAP[t]||3,id:a+"|"+t}};
 const SONGS=RAW.split("\n").map(l=>mk(l));
-{let k;INTL.split("\n").forEach(l=>{if(l[0]==="#")k=l.slice(1);else SONGS.push(mk(l,k))})}
+{let k;INTL.split("\n").forEach(l=>{if(l[0]==="#")k=l.slice(1);else SONGS.push(mk(l,k))});
+ FILM.split("\n").forEach(l=>{if(l[0]==="#")k=l.slice(1);else{const p=l.split("|");SONGS.push({...mk(l,k),f:p[3],d:+p[4]})}});
+ FTAG.split("\n").forEach(l=>{const[a,t,f]=l.split("|"),s=SONGS.find(x=>x.a===a&&x.t===t);if(s)s.f=f})}
+// şarkı türe uyuyor mu? filmden bilinen yabancı şarkılar film müziğinde de sayılır
+const inCat=(s,c)=>s.k===c||(c==="yfilm"&&!!s.f&&s.k!=="tfilm");
 const ALIAS={"MFÖ":["mfo","mazhar"],"İzel Çelik Ercan":["izel","celik","ercan"],"Modern Folk Üçlüsü":["modern folk","aldinc"],"Klips ve Onlar":["klips"],"Oya Bora":["oya","bora"],"Emrah Karaduman":["karaduman","aleyna"]};
 const ERAS=[["70'ler ve öncesi",0,1979,"70er und älter"],["80'ler",1980,1989,"80er"],["90'lar",1990,1999,"90er"],["2000'ler",2000,2009,"2000er"],["2010'lar",2010,2019,"2010er"],["2020'ler",2020,2099,"2020er"]];
 const ECOL=["#f4a259","#ff8fa3","#ffd54f","#7ddcc0","#8ec9ff","#c9b1ff"];
@@ -979,6 +1097,7 @@ let cfg=Object.assign({lang:"tr",teams:["Takım 1","Takım 2"],goal:7,stars:2,fl
 /* iki dil: L(türkçe, deutsch) */
 const L=(tr,de)=>cfg.lang==="de"?de:tr;
 const playLbl=p=>p?L("Durdur","Pause"):L("Şarkıyı çal","Lied abspielen"),swapLbl=()=>L("Şarkıyı değiştir","Lied tauschen");
+if(!cfg.v18){cfg.cats=[...new Set([...cfg.cats,"tfilm","yfilm"])];cfg.v18=1}
 let missing=load("missing",[]),played=load("played",[]);
 let G=null;
 
@@ -1008,7 +1127,7 @@ async function findSong(song){
     if(d&&d.results){reached=true;const r=pick(d.results.map(x=>({url:x.previewUrl,artist:x.artistName||"",title:x.trackName||"",link:x.trackViewUrl,src:"Apple Music"})),song);if(r)return{...r,at:Date.now()}}}catch(e){}
   if(!reached||busy)throw new Error("offline");
   return null}
-const pool=()=>SONGS.filter(s=>!missing.includes(s.id)&&cfg.cats.includes(s.k)&&cfg.levels.includes(s.d)&&cfg.eras.some(i=>s.y>=ERAS[i][1]&&s.y<=ERAS[i][2]));
+const pool=()=>SONGS.filter(s=>!missing.includes(s.id)&&cfg.cats.some(c=>inCat(s,c))&&cfg.levels.includes(s.d)&&cfg.eras.some(i=>s.y>=ERAS[i][1]&&s.y<=ERAS[i][2]));
 function markMissing(s){if(!missing.includes(s.id)){missing.push(s.id);save("missing",missing)}}
 function takeSong(){ // aynı oyunda tekrar yok; eski oyunlarda çalınmayanlar önce gelir
   let p=pool().filter(s=>!G.used.includes(s.id));if(!p.length)return null;
@@ -1052,8 +1171,8 @@ function home(){stop();document.documentElement.className="";app.className="home
   <h3>${L("Başlangıçta kaç yıldız olsun?","Mit wie vielen Sternen startet jedes Team?")}</h3><div class="row eq nums">${[0,1,2,3,4,5].map(v=>bt(cfg.stars===v,"stars",v,v)).join("")}</div>
   ${cfg.teams.length>1?`<h3>${L("Ekran sırası gelene dönsün mü?","Bildschirm zum nächsten Team drehen?")}</h3><div class="row eq">${bt(cfg.flip,"flip","1",L("Dönsün","Drehen"))}${bt(!cfg.flip,"flip","",L("Dönmesin","Nicht drehen"))}</div><small class="hint">${L("Cihaz masada dururken karşılıklı oturuyorsanız “Dönsün” seç.","Wähle „Drehen“, wenn das Gerät auf dem Tisch liegt und ihr euch gegenübersitzt.")}</small>`:""}
   <h3>${L("Zorluk","Schwierigkeit")}</h3><div class="row">${LEVELS.map((l,i)=>bt(cfg.levels.includes(i+1),"lev",i+1,`${L(...l)} <small>${SONGS.filter(s=>s.d===i+1).length}</small>`)).join("")}</div>
-  <h3>${L("Müzik türü","Musikrichtung")}</h3><div class="row eq sets" style="margin-bottom:8px">${[[L("Hepsi","Alle"),"all"],[L("Sadece Türkçe","Nur türkisch"),"tr"],[L("Sadece yabancı","Nur international"),"yb"]].map(q=>`<button data-a="catset" data-v="${q[1]}">${q[0]}</button>`).join("")}</div>
-  <div class="row">${CATS.map(c=>bt(cfg.cats.includes(c[0]),"cat",c[0],`${L(c[1],c[2])} <small>${SONGS.filter(s=>s.k===c[0]).length}</small>`)).join("")}</div>
+  <h3>${L("Müzik türü","Musikrichtung")}</h3><div class="row eq sets" style="margin-bottom:8px">${[[L("Hepsi","Alle"),"all"],[L("Sadece Türkçe","Nur türkisch"),"tr"],[L("Sadece yabancı","Nur international"),"yb"],[L("Sadece film müziği","Nur Filmmusik"),"film"]].map(q=>`<button data-a="catset" data-v="${q[1]}">${q[0]}</button>`).join("")}</div>
+  <div class="row">${CATS.map(c=>bt(cfg.cats.includes(c[0]),"cat",c[0],`${L(c[1],c[2])} <small>${SONGS.filter(s=>inCat(s,c[0])).length}</small>`)).join("")}</div>
   <h3>${L("Dönemler","Jahrzehnte")}</h3><div class="row">${ERAS.map((e,i)=>bt(cfg.eras.includes(i),"era",i,L(e[0],e[3]))).join("")}</div>
   <p class="small" style="margin-top:10px">${L(`Seçimine uyan ${n} şarkı var.`,`${songsN(n)} ${n===1?"passt":"passen"} zu deiner Auswahl.`)}</p>
   <button class="main" data-a="start" ${few?"disabled":""}>${L("Yeni oyun başlat","Neues Spiel starten")}</button>
@@ -1151,7 +1270,7 @@ function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)ret
 function drawReveal(){const s=G.cur.song,k=G.res.k,o=G.teams[G.res.to??G.turn],n=esc(o.n);
   const ok=k!=="no",m=k==="ok"?L("Doğru!","Richtig!"):k==="chal"?L("İtiraz haklı!","Einspruch stimmt!"):L("Yanlış!","Falsch!"),d=ok?L(`Kartı alan: ${n}`,`Karte geht an: ${n}`):L("Bu kart kimsenin olmadı.","Die Karte bekommt niemand.");
   document.documentElement.className=ok?"good":"bad";
-  app.innerHTML=scoreH()+`<div class="rv"><div class="big" style="background:${col(s.y)}"><b>${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}</div>
+  app.innerHTML=scoreH()+`<div class="rv"><div class="big" style="background:${col(s.y)}"><b>${s.y}</b><strong>${esc(s.t)}</strong>${esc(s.a)}${s.f?`<span class="film">${s.k==="tfilm"||s.k==="yfilm"?"":L("Filmden de bilinir: ","Auch bekannt aus: ")}🎬 ${esc(s.f)}</span>`:""}</div>
   <div class="res ${ok?"":"no"}" role="status"><b>${ok?"✓":"✗"} ${m}</b><span>${d}</span></div>
   <button class="main go" data-a="next">${L("Devam et","Weiter")}</button></div>
   <div class="after"><h3 style="text-align:center;color:${o.c}">${n}: ${cardsN(o.cards.length)}</h3><div class="tl">${o.cards.map(c=>cardH(c,c.id===s.id)).join("")}</div></div>`;
@@ -1179,7 +1298,7 @@ const A={
  lang:v=>{cfg.lang=v;cfg.teams=cfg.teams.map(n=>n.replace(/^(Takım|Team) (\d)$/,(m,a,d)=>teamName(d)));save("cfg",cfg);home()},
  goal:v=>{cfg.goal=Math.min(15,Math.max(5,cfg.goal+ +v));home()},
  flip:v=>{cfg.flip=!!v;home()},stars:v=>{cfg.stars=+v;home()},lev:v=>tog("levels",+v),cat:v=>tog("cats",v),era:v=>tog("eras",+v),
- catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:[...TR,...YB];home()},
+ catset:v=>{cfg.cats=v==="tr"?[...TR]:v==="yb"?[...YB]:v==="film"?["tfilm","yfilm"]:[...TR,...YB];home()},
  add:()=>{let k=cfg.teams.length+1;while(cfg.teams.includes(teamName(k)))k++;cfg.teams.push(teamName(k));home()},del:v=>{cfg.teams.splice(+v,1);home()},
  start,rules,check,home:()=>{checking++;save("cfg",cfg);home()},
  resume:()=>{const s=load("game",null);if(!s||s.mode!=="cizgi")return home();G=s;if(G.res&&!G.res.k)G.res.k=G.res.ok?"ok":"no";if(G.cur){G.cur.rec.at=0;au.src=G.cur.rec.url;preload();draw()}else newTurn()},
